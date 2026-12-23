@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b0f18"/>
+      <stop offset="100%" stop-color="#17162b"/>
+    </linearGradient>
+    <linearGradient id="grad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ff3b8d"/>
+      <stop offset="100%" stop-color="#4ade80"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <circle cx="140" cy="400" r="160" fill="#ff3b8d" opacity="0.14"/>
+  <circle cx="670" cy="90" r="150" fill="#4ade80" opacity="0.13"/>
+  <rect x="44" y="34" width="712" height="432" rx="18" fill="#111626" stroke="#28344f" stroke-width="2"/>
+  <rect x="44" y="34" width="712" height="50" rx="18" fill="#171f33"/>
+  <text x="72" y="65" fill="#f4f7fb" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="900">Note<tspan fill="#ff6aa8">Hub</tspan></text>
+  <rect x="210" y="47" width="240" height="24" rx="12" fill="#0d1320"/>
+  <text x="226" y="63" fill="#8b99b0" font-family="Segoe UI, Arial, sans-serif" font-size="11">Search notes by title or tag...</text>
+  <rect x="598" y="46" width="134" height="26" rx="13" fill="url(#grad)"/>
+  <text x="625" y="63" fill="#090c11" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="800">+ Create Note</text>
+  <!-- Tag pills -->
+  <rect x="72" y="104" width="64" height="26" rx="13" fill="#ff3b8d"/>
+  <text x="95" y="121" fill="#090c11" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="800">All</text>
+  <rect x="146" y="104" width="74" height="26" rx="13" fill="#1d2840"/>
+  <text x="166" y="121" fill="#b9c5d8" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700">Work</text>
+  <rect x="230" y="104" width="88" height="26" rx="13" fill="#1d2840"/>
+  <text x="250" y="121" fill="#b9c5d8" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700">Personal</text>
+  <rect x="328" y="104" width="74" height="26" rx="13" fill="#1d2840"/>
+  <text x="348" y="121" fill="#b9c5d8" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700">Todo</text>
+  <rect x="580" y="104" width="152" height="26" rx="13" fill="#132622" stroke="#4ade80" stroke-opacity="0.4"/>
+  <text x="598" y="121" fill="#4ade80" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700">SSR + Auth + Zustand</text>
+  <!-- Note Cards Grid -->
+  <rect x="72" y="150" width="316" height="136" rx="14" fill="#161f33" stroke="#2c3a58"/>
+  <text x="92" y="182" fill="#f4f7fb" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="800">Next.js App Router Routing</text>
+  <text x="92" y="206" fill="#9fb0c9" font-family="Segoe UI, Arial, sans-serif" font-size="12">Parallel &amp; intercepting modal routes</text>
+  <text x="92" y="224" fill="#9fb0c9" font-family="Segoe UI, Arial, sans-serif" font-size="12">with instant server-side hydration.</text>
+  <rect x="92" y="246" width="68" height="22" rx="11" fill="#4ade80" opacity="0.18"/>
+  <text x="110" y="261" fill="#4ade80" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700">Work</text>
+
+  <rect x="412" y="150" width="320" height="136" rx="14" fill="#161f33" stroke="#2c3a58"/>
+  <text x="432" y="182" fill="#f4f7fb" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="800">Zustand Persist Drafts</text>
+  <text x="432" y="206" fill="#9fb0c9" font-family="Segoe UI, Arial, sans-serif" font-size="12">Auto-saving unsaved note drafts in</text>
+  <text x="432" y="224" fill="#9fb0c9" font-family="Segoe UI, Arial, sans-serif" font-size="12">local storage with React 19 formAction.</text>
+  <rect x="432" y="246" width="76" height="22" rx="11" fill="#ff3b8d" opacity="0.2"/>
+  <text x="448" y="261" fill="#ff6aa8" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700">Study</text>
+
+  <rect x="72" y="306" width="316" height="136" rx="14" fill="#161f33" stroke="#2c3a58"/>
+  <text x="92" y="338" fill="#f4f7fb" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="800">Protected User Sessions</text>
+  <text x="92" y="362" fill="#9fb0c9" font-family="Segoe UI, Arial, sans-serif" font-size="12">Sign-in, profile editing, and route</text>
+  <text x="92" y="380" fill="#9fb0c9" font-family="Segoe UI, Arial, sans-serif" font-size="12">middleware guards across private views.</text>
+  <rect x="92" y="402" width="76" height="22" rx="11" fill="#4ade80" opacity="0.18"/>
+  <text x="110" y="417" fill="#4ade80" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700">Auth</text>
+
+  <rect x="412" y="306" width="320" height="136" rx="14" fill="#161f33" stroke="#ff3b8d" stroke-opacity="0.45"/>
+  <text x="432" y="338" fill="#f4f7fb" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="800">SEO Metadata &amp; OpenGraph</text>
+  <text x="432" y="362" fill="#9fb0c9" font-family="Segoe UI, Arial, sans-serif" font-size="12">Dynamic per-note metadata tags and</text>
+  <text x="432" y="380" fill="#9fb0c9" font-family="Segoe UI, Arial, sans-serif" font-size="12">clean catch-all filter URLs on Vercel.</text>
+  <rect x="432" y="402" width="84" height="22" rx="11" fill="#ff3b8d" opacity="0.2"/>
+  <text x="448" y="417" fill="#ff6aa8" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700">Next.js</text>
+</svg>

@@ -1,0 +1,363 @@
+{
+  "profile": {
+    "name": {
+      "en": "Pavlo Artemenko",
+      "ua": "Павло Артеменко"
+    },
+    "role": {
+      "en": "Junior Frontend / Fullstack Developer",
+      "ua": "Junior Frontend / Fullstack розробник"
+    },
+    "tagline": {
+      "en": "Building fast, responsive React & Next.js web applications with clean TypeScript architecture.",
+      "ua": "Створюю швидкі, адаптивні вебдодатки на React і Next.js із чистою архітектурою на TypeScript."
+    },
+    "summary": {
+      "en": "Junior Frontend & Fullstack Developer with a solid foundation in modern React 19 and Next.js development, built through intensive coursework at IT School GoIT and production-ready personal and team projects. Comfortable working across the full stack: from SPAs with TypeScript and TanStack Query to server-rendered Next.js applications with authentication, Prisma/Supabase persistence, SEO metadata, and automated testing. Attentive to detail, quick to debug deployment and configuration issues, and always eager to tackle challenging tasks.",
+      "ua": "Junior Frontend / Fullstack розробник із міцною базою у сучасній розробці на React 19 та Next.js, сформованою під час інтенсивного навчання в IT School GoIT та роботи над власними й командними проєктами. Впевнено працюю по всьому стеку: від SPA на TypeScript і TanStack Query до Next.js застосунків із SSR, авторизацією, базою даних Prisma/Supabase, SEO-метаданими та автотестами. Уважний до деталей, швидко розбираюся з багами деплою та конфігурації й відкритий до складних технічних завдань."
+    },
+    "avatar": "/images/avatar.jpg",
+    "avatarAlt": {
+      "en": "Portrait of Pavlo Artemenko",
+      "ua": "Фотографія Павла Артеменка"
+    },
+    "location": {
+      "en": "Odesa, Ukraine",
+      "ua": "Одеса, Україна"
+    },
+    "openToWork": {
+      "en": "Open to Junior Frontend / Fullstack opportunities",
+      "ua": "Відкритий до пропозицій Junior Frontend / Fullstack"
+    },
+    "highlights": {
+      "en": [
+        "React 19, Next.js (App Router & SSR) and strict TypeScript",
+        "Experience with both solo full-stack apps and collaborative team projects",
+        "Responsive fluid interfaces starting from 320px mobile screens",
+        "Automated testing with Vitest and clean deployments on Vercel"
+      ],
+      "ua": [
+        "React 19, Next.js (App Router та SSR) і строгий TypeScript",
+        "Досвід створення власних full-stack застосунків і роботи в команді",
+        "Гумова адаптивна верстка починаючи з екранів 320px",
+        "Автоматизоване тестування на Vitest і стабільний деплой на Vercel"
+      ]
+    }
+  },
+  "contacts": {
+    "email": "artemnko67@gmail.com",
+    "phone": "+38 098 315 33 86",
+    "telegram": "https://t.me/PashaArtem",
+    "telegramHandle": "@PashaArtem",
+    "linkedin": "https://www.linkedin.com/in/pasha-artemenko-8a3a64413/",
+    "github": "https://github.com/Art-Pasha",
+    "githubHandle": "Art-Pasha",
+    "location": {
+      "en": "Odesa, Ukraine",
+      "ua": "Одеса, Україна"
+    }
+  },
+  "resume": {
+    "techSkills": [
+      "HTML5 / CSS3",
+      "JavaScript / TypeScript",
+      "React 19",
+      "Next.js (App Router, SSR)",
+      "TanStack Query",
+      "Zustand (persist middleware)",
+      "Formik / Yup",
+      "REST API",
+      "Node.js",
+      "Prisma / Supabase",
+      "Vitest",
+      "Git / GitHub",
+      "Vercel",
+      "Responsive / Adaptive design"
+    ],
+    "softSkills": {
+      "en": [
+        "Attention to detail",
+        "Fast learner",
+        "Problem-solving",
+        "Teamwork",
+        "Good communication"
+      ],
+      "ua": [
+        "Уважність до деталей",
+        "Швидке навчання",
+        "Вирішення складних задач",
+        "Командна робота",
+        "Ефективна комунікація"
+      ]
+    },
+    "education": [
+      {
+        "id": "goit",
+        "institution": {
+          "en": "IT School GoIT",
+          "ua": "IT School GoIT"
+        },
+        "degree": {
+          "en": "Fullstack Developer",
+          "ua": "Fullstack розробник"
+        },
+        "period": "15.12.2025 - 01.10.2026",
+        "details": {
+          "en": "Intensive hands-on program covering HTML/CSS, JavaScript, TypeScript, React, Next.js, Node.js, and collaborative team projects.",
+          "ua": "Інтенсивна практична програма: HTML/CSS, JavaScript, TypeScript, React, Next.js, Node.js та командні проєкти."
+        }
+      },
+      {
+        "id": "tsatu",
+        "institution": {
+          "en": "Dmytro Motornyi Tavria State Agrotechnological University",
+          "ua": "Таврійський державний агротехнологічний університет імені Дмитра Моторного"
+        },
+        "degree": {
+          "en": "Bachelor's degree, Computer-aided design and engineering",
+          "ua": "Бакалавр, Комп'ютерне проєктування та інженерія"
+        },
+        "period": "2021 - 2025",
+        "details": {
+          "en": "Engineering fundamentals, algorithmic thinking, and technical design systems.",
+          "ua": "Інженерна підготовка, алгоритмічне мислення та системи технічного проєктування."
+        }
+      }
+    ],
+    "languages": [
+      {
+        "name": {
+          "en": "Ukrainian",
+          "ua": "Українська"
+        },
+        "level": {
+          "en": "Native",
+          "ua": "Рідна"
+        }
+      },
+      {
+        "name": {
+          "en": "Russian",
+          "ua": "Російська"
+        },
+        "level": {
+          "en": "Native",
+          "ua": "Рідна"
+        }
+      },
+      {
+        "name": {
+          "en": "English",
+          "ua": "Англійська"
+        },
+        "level": {
+          "en": "Elementary",
+          "ua": "Elementary (A2)"
+        }
+      }
+    ]
+  },
+  "projectCategories": [
+    {
+      "id": "all",
+      "label": {
+        "en": "All",
+        "ua": "Усі"
+      }
+    },
+    {
+      "id": "fullstack",
+      "label": {
+        "en": "Fullstack",
+        "ua": "Fullstack"
+      }
+    },
+    {
+      "id": "nextjs",
+      "label": {
+        "en": "Next.js",
+        "ua": "Next.js"
+      }
+    },
+    {
+      "id": "react",
+      "label": {
+        "en": "React",
+        "ua": "React"
+      }
+    },
+    {
+      "id": "team",
+      "label": {
+        "en": "Team Projects",
+        "ua": "Командні"
+      }
+    },
+    {
+      "id": "vanilla",
+      "label": {
+        "en": "HTML / CSS / JS",
+        "ua": "HTML / CSS / JS"
+      }
+    }
+  ],
+  "projects": [
+    {
+      "id": "credhub",
+      "title": {
+        "en": "CredHub",
+        "ua": "CredHub"
+      },
+      "role": {
+        "en": "Fullstack Developer",
+        "ua": "Fullstack розробник"
+      },
+      "summary": {
+        "en": "Personal cloud vault for diplomas, certificates, and important documents with built-in previews (PDF, images, Word, Excel), batch ZIP export, temporary read-only share links, expiration tracking, soft-delete trash, and 58 passing Vitest tests.",
+        "ua": "Особисте хмарне сховище для дипломів, сертифікатів та важливих документів із вбудованим переглядом (PDF, фото, Word, Excel), експортом у ZIP, тимчасовими посиланнями для обміну, контролем термінів дії, кошиком та 58 тестами Vitest."
+      },
+      "categories": ["fullstack", "nextjs", "react"],
+      "techStack": [
+        "Next.js 15",
+        "React 19",
+        "TypeScript",
+        "Prisma 6",
+        "Supabase",
+        "Vitest"
+      ],
+      "liveUrl": "https://credhub-psi.vercel.app",
+      "githubUrl": "https://github.com/Art-Pasha/CredHub",
+      "previewImage": "/images/projects/credhub.svg",
+      "featured": true,
+      "year": "2026"
+    },
+    {
+      "id": "rental-car",
+      "title": {
+        "en": "RentalCar",
+        "ua": "RentalCar"
+      },
+      "role": {
+        "en": "Frontend Developer",
+        "ua": "Frontend розробник"
+      },
+      "summary": {
+        "en": "Modern car rental web application built with Next.js, React 19, TypeScript, and TanStack Query featuring catalog filtering, vehicle detail views, booking form validation with react-hook-form, and toast notifications.",
+        "ua": "Сучасний вебдодаток оренди авто на Next.js, React 19, TypeScript і TanStack Query з фільтрацією каталогу, сторінками деталей автомобілів, валідацією форми бронювання через react-hook-form та сповіщеннями."
+      },
+      "categories": ["nextjs", "react"],
+      "techStack": [
+        "Next.js",
+        "React 19",
+        "TypeScript",
+        "TanStack Query",
+        "React Hook Form"
+      ],
+      "liveUrl": "https://rental-car-ap-pava.vercel.app",
+      "githubUrl": "https://github.com/Art-Pasha/rental-car",
+      "previewImage": "/images/projects/rental-car.svg",
+      "featured": true,
+      "year": "2026"
+    },
+    {
+      "id": "notehub",
+      "title": {
+        "en": "NoteHub",
+        "ua": "NoteHub"
+      },
+      "role": {
+        "en": "Fullstack Developer",
+        "ua": "Fullstack розробник"
+      },
+      "summary": {
+        "en": "Next.js App Router note management app with authentication, SSR, advanced routing (parallel, intercepting, and catch-all routes), persistent Zustand state management, and React 19 form actions.",
+        "ua": "Застосунок для керування нотатками на Next.js App Router з авторизацією, SSR, просунутим роутингом (паралельні та перехоплювальні маршрути), збереженням стану через Zustand та React 19 formAction."
+      },
+      "categories": ["fullstack", "nextjs", "react"],
+      "techStack": [
+        "Next.js",
+        "React 19",
+        "TypeScript",
+        "Zustand",
+        "Auth / SSR"
+      ],
+      "liveUrl": "https://09-auth-psi-one.vercel.app",
+      "githubUrl": "https://github.com/Art-Pasha/09-auth",
+      "previewImage": "/images/projects/notehub.svg",
+      "featured": true,
+      "year": "2026"
+    },
+    {
+      "id": "movie-search",
+      "title": {
+        "en": "Movie Search App",
+        "ua": "Movie Search App"
+      },
+      "role": {
+        "en": "Frontend Developer",
+        "ua": "Frontend розробник"
+      },
+      "summary": {
+        "en": "TMDB-powered movie discovery application built with React and TypeScript, refactored to TanStack Query for smart data fetching and caching with react-paginate for smooth pagination.",
+        "ua": "Застосунок для пошуку фільмів на базі TMDB API, написаний на React і TypeScript із використанням TanStack Query для кешування запитів та react-paginate для зручної пагінації результатів."
+      },
+      "categories": ["react"],
+      "techStack": [
+        "React",
+        "TypeScript",
+        "TanStack Query",
+        "react-paginate",
+        "REST API"
+      ],
+      "liveUrl": "https://04-react-query-ap-pava.vercel.app",
+      "githubUrl": "https://github.com/Art-Pasha/04-react-query",
+      "previewImage": "/images/projects/movie-search.svg",
+      "featured": false,
+      "year": "2026"
+    },
+    {
+      "id": "paws-hut",
+      "title": {
+        "en": "Paws' Hut",
+        "ua": "Хатинка Лапок"
+      },
+      "role": {
+        "en": "Frontend Developer (Team Project)",
+        "ua": "Frontend розробник (Командний проєкт)"
+      },
+      "summary": {
+        "en": "Collaborative pet adoption website. Built a responsive footer and an adaptive modal system (adoption request & pet details) with POST submission, SweetAlert2 feedback, scroll locking, and a loading spinner.",
+        "ua": "Командний сайт для адопції тварин. Розробив адаптивний футер та систему модальних вікон (заявка на адопцію й картка тварини) з POST-відправкою, підтвердженням SweetAlert2, блокуванням скролу та спінером."
+      },
+      "categories": ["team", "vanilla"],
+      "techStack": ["HTML5", "CSS3", "JavaScript", "SweetAlert2"],
+      "liveUrl": "https://diliri.github.io/js-project-dream-team-6/",
+      "githubUrl": "https://github.com/Diliri/js-project-dream-team-6",
+      "previewImage": "/images/projects/paws-hut.svg",
+      "featured": false,
+      "year": "2026"
+    },
+    {
+      "id": "mixture-of-enthusiasm",
+      "title": {
+        "en": "Mixture of Enthusiasm",
+        "ua": "Mixture of Enthusiasm"
+      },
+      "role": {
+        "en": "Frontend Developer (Team Project)",
+        "ua": "Frontend розробник (Командний проєкт)"
+      },
+      "summary": {
+        "en": "One-page responsive landing site built collaboratively during GoIT coursework. Contributed section markup, adaptive styling, interactive JavaScript behavior, and GitHub Actions auto-deployment.",
+        "ua": "Односторінковий адаптивний лендінг, створений у команді під час навчання в GoIT. Реалізував верстку секцій, стилізацію, інтерактивну логіку на JavaScript та автодеплой через GitHub Actions."
+      },
+      "categories": ["team", "vanilla"],
+      "techStack": ["HTML5", "CSS3", "JavaScript", "Vite", "GitHub Actions"],
+      "liveUrl": "https://art-pasha.github.io/Mixture-of-Enthusiasm-clone/",
+      "githubUrl": "https://github.com/Art-Pasha/Mixture-of-Enthusiasm-clone",
+      "previewImage": "/images/projects/mixture.svg",
+      "featured": false,
+      "year": "2026"
+    }
+  ]
+}
