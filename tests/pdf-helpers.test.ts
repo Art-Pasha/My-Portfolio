@@ -16,12 +16,12 @@ describe("PDF resume helpers and local Cyrillic font assets", () => {
     );
   });
 
-  it("generates clean localized PDF file names", () => {
+  it("generates clean localized ATS PDF file names", () => {
     expect(buildResumeFileName("Pavlo Artemenko", "en")).toBe(
-      "Pavlo-Artemenko-Resume-EN.pdf"
+      "Pavlo-Artemenko-ATS-Resume-EN.pdf"
     );
     expect(buildResumeFileName("Pavlo Artemenko", "ua")).toBe(
-      "Pavlo-Artemenko-Resume-UA.pdf"
+      "Pavlo-Artemenko-ATS-Resume-UA.pdf"
     );
   });
 

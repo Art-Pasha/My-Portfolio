@@ -33,7 +33,7 @@ export function DownloadPdfButton({
       ensurePdfFonts(origin);
 
       const blob = await pdf(
-        <ResumePdfDocument data={data} locale={locale} origin={origin} />
+        <ResumePdfDocument data={data} locale={locale} />
       ).toBlob();
 
       const blobUrl = URL.createObjectURL(blob);

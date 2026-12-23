@@ -3,7 +3,6 @@
 import {
   Document,
   Font,
-  Image,
   Link,
   Page,
   StyleSheet,
@@ -36,329 +35,282 @@ export function ensurePdfFonts(origin: string): void {
   fontsRegistered = true;
 }
 
+/**
+ * Standard ATS-Friendly Resume Template:
+ * - Single-column linear reading order (no sidebars, tables, or photos)
+ * - Clean white background with high-contrast black/charcoal typography
+ * - Standard uppercase section headers with crisp horizontal dividers
+ * - Selectable Unicode text (EN + UA Cyrillic) and clickable hyperlinks
+ */
 const styles = StyleSheet.create({
   page: {
-    flexDirection: "row",
     backgroundColor: "#ffffff",
     fontFamily: "NotoSans",
-    fontSize: 8.6,
-    lineHeight: 1.42,
-    color: "#182030",
+    fontSize: 9.2,
+    lineHeight: 1.4,
+    color: "#111827",
+    paddingTop: 30,
+    paddingBottom: 30,
+    paddingHorizontal: 36,
   },
-  sidebar: {
-    width: "32%",
-    backgroundColor: "#111622",
-    color: "#f4f7fb",
-    padding: 18,
-    gap: 12,
+  header: {
+    marginBottom: 11,
+    paddingBottom: 8,
+    borderBottomWidth: 1.2,
+    borderBottomColor: "#111827",
   },
-  avatarWrap: {
-    alignItems: "center",
+  name: {
+    fontSize: 18,
+    lineHeight: 1.25,
+    fontWeight: 700,
+    color: "#000000",
+    letterSpacing: 0.4,
     marginBottom: 4,
   },
-  avatarBorder: {
-    width: 92,
-    height: 92,
-    borderRadius: 46,
-    borderWidth: 2.5,
-    borderColor: "#4ade80",
-    padding: 2,
-    overflow: "hidden",
+  role: {
+    fontSize: 10.5,
+    lineHeight: 1.3,
+    fontWeight: 700,
+    color: "#1f2937",
+    marginBottom: 6,
   },
-  avatar: {
-    width: "100%",
-    height: "100%",
-    borderRadius: 44,
-    objectFit: "cover",
+  contactLine: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    alignItems: "center",
+    columnGap: 4,
+    rowGap: 2,
+    fontSize: 8.6,
+    color: "#1f2937",
   },
-  sidebarSection: {
-    gap: 4,
+  contactSeparator: {
+    color: "#6b7280",
+    marginHorizontal: 2,
   },
-  sidebarHeading: {
+  link: {
+    color: "#111827",
+    textDecoration: "underline",
+  },
+  section: {
+    marginBottom: 9,
+  },
+  sectionHeading: {
+    fontSize: 9.8,
+    fontWeight: 700,
+    color: "#000000",
+    letterSpacing: 0.5,
+    borderBottomWidth: 0.8,
+    borderBottomColor: "#9ca3af",
+    paddingBottom: 2,
+    marginBottom: 5,
+  },
+  paragraph: {
+    fontSize: 8.9,
+    color: "#1f2937",
+  },
+  inlineListText: {
+    fontSize: 8.9,
+    color: "#1f2937",
+  },
+  itemBlock: {
+    marginBottom: 6.5,
+  },
+  itemHeaderRow: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "baseline",
+    gap: 8,
+    marginBottom: 1.5,
+  },
+  itemTitle: {
+    fontSize: 9.4,
+    fontWeight: 700,
+    color: "#000000",
+  },
+  itemDate: {
     fontSize: 8.5,
     fontWeight: 700,
-    color: "#ff6aa8",
-    letterSpacing: 0.7,
-    borderBottomWidth: 1,
-    borderBottomColor: "#28344c",
-    paddingBottom: 3,
-    marginBottom: 3,
+    color: "#374151",
   },
-  sidebarText: {
-    fontSize: 8,
-    color: "#d4deed",
+  itemSubline: {
+    fontSize: 8.5,
+    color: "#374151",
+    marginBottom: 2,
   },
-  sidebarLink: {
-    fontSize: 8,
-    color: "#6ef3a3",
-    textDecoration: "underline",
+  boldLabel: {
+    fontWeight: 700,
+    color: "#111827",
   },
   bulletRow: {
     flexDirection: "row",
     gap: 5,
     marginBottom: 1.5,
+    paddingLeft: 4,
   },
-  bulletDot: {
-    color: "#4ade80",
+  bulletMarker: {
+    fontSize: 8.9,
     fontWeight: 700,
-    fontSize: 8,
+    color: "#111827",
   },
-  main: {
-    width: "68%",
-    padding: 20,
-    gap: 11,
-  },
-  headerBlock: {
-    borderBottomWidth: 2,
-    borderBottomColor: "#ff3b8d",
-    paddingBottom: 8,
-    gap: 3,
-  },
-  name: {
-    fontSize: 19,
-    fontWeight: 700,
-    color: "#0f172a",
-    letterSpacing: 0.4,
-  },
-  roleBadge: {
-    alignSelf: "flex-start",
-    backgroundColor: "#111622",
-    color: "#4ade80",
-    fontSize: 8.5,
-    fontWeight: 700,
-    paddingHorizontal: 8,
-    paddingVertical: 3,
-    borderRadius: 4,
-    marginTop: 2,
-  },
-  section: {
-    gap: 5,
-  },
-  sectionHeading: {
-    fontSize: 9.5,
-    fontWeight: 700,
-    color: "#0f172a",
-    letterSpacing: 0.6,
-    borderBottomWidth: 1,
-    borderBottomColor: "#e2e8f0",
-    paddingBottom: 2,
-    marginBottom: 2,
-  },
-  summaryText: {
-    fontSize: 8.4,
-    color: "#334155",
-  },
-  projectItem: {
-    marginBottom: 6,
-    gap: 1.5,
-  },
-  projectHeader: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "baseline",
-    gap: 6,
-  },
-  projectTitle: {
-    fontSize: 9.2,
-    fontWeight: 700,
-    color: "#0f172a",
+  bulletText: {
+    flex: 1,
+    fontSize: 8.8,
+    color: "#1f2937",
   },
   projectLinksRow: {
     flexDirection: "row",
-    gap: 8,
-  },
-  projectLink: {
-    fontSize: 7.8,
-    color: "#db2777",
-    textDecoration: "underline",
-    fontWeight: 700,
-  },
-  projectMeta: {
-    fontSize: 7.6,
-    color: "#475569",
-    fontWeight: 700,
-  },
-  projectSummary: {
-    fontSize: 8,
-    color: "#334155",
-  },
-  eduItem: {
-    marginBottom: 5,
-    gap: 1,
-  },
-  eduInstitution: {
-    fontSize: 8.8,
-    fontWeight: 700,
-    color: "#0f172a",
-  },
-  eduMeta: {
-    fontSize: 7.8,
-    color: "#db2777",
-    fontWeight: 700,
-  },
-  eduDetails: {
-    fontSize: 7.8,
-    color: "#475569",
+    flexWrap: "wrap",
+    columnGap: 12,
+    rowGap: 2,
+    paddingLeft: 12,
+    marginTop: 1.5,
+    fontSize: 8.3,
   },
 });
 
 interface ResumePdfDocumentProps {
   data: PortfolioData;
   locale: Locale;
-  origin: string;
 }
 
-export function ResumePdfDocument({
-  data,
-  locale,
-  origin,
-}: ResumePdfDocumentProps) {
+export function ResumePdfDocument({ data, locale }: ResumePdfDocumentProps) {
   const ui = getUiStrings(locale);
-  const avatarUrl = resolveAssetUrl(data.profile.avatar, origin);
   const softSkills = data.resume.softSkills[locale];
+  const stackLabel = locale === "ua" ? "Стек: " : "Tech Stack: ";
 
   return (
     <Document
-      title={`${pickText(data.profile.name, locale)} — ${ui.resume.title}`}
+      title={`${pickText(data.profile.name, locale)} — ATS ${ui.resume.title}`}
       author={data.profile.name.en}
+      subject={pickText(data.profile.role, locale)}
+      keywords={data.resume.techSkills.join(", ")}
     >
       <Page size="A4" style={styles.page}>
-        {/* Left Sidebar */}
-        <View style={styles.sidebar}>
-          <View style={styles.avatarWrap}>
-            <View style={styles.avatarBorder}>
-              {/* eslint-disable-next-line jsx-a11y/alt-text */}
-              <Image src={avatarUrl} style={styles.avatar} />
-            </View>
-          </View>
+        {/* ATS Header */}
+        <View style={styles.header}>
+          <Text style={styles.name}>
+            {pickText(data.profile.name, locale)}
+          </Text>
+          <Text style={styles.role}>{pickText(data.profile.role, locale)}</Text>
 
-          <View style={styles.sidebarSection}>
-            <Text style={styles.sidebarHeading}>{ui.pdf.sectionContacts}</Text>
-            <Link
-              src={formatPhoneHref(data.contacts.phone)}
-              style={styles.sidebarLink}
-            >
+          <View style={styles.contactLine}>
+            <Text>{pickText(data.contacts.location, locale)}</Text>
+            <Text style={styles.contactSeparator}>|</Text>
+            <Link src={formatPhoneHref(data.contacts.phone)} style={styles.link}>
               {data.contacts.phone}
             </Link>
-            <Link
-              src={`mailto:${data.contacts.email}`}
-              style={styles.sidebarLink}
-            >
+            <Text style={styles.contactSeparator}>|</Text>
+            <Link src={`mailto:${data.contacts.email}`} style={styles.link}>
               {data.contacts.email}
             </Link>
-            <Link src={data.contacts.telegram} style={styles.sidebarLink}>
-              Telegram ({data.contacts.telegramHandle})
-            </Link>
-            <Link src={data.contacts.linkedin} style={styles.sidebarLink}>
+            <Text style={styles.contactSeparator}>|</Text>
+            <Link src={data.contacts.linkedin} style={styles.link}>
               LinkedIn
             </Link>
-            <Link src={data.contacts.github} style={styles.sidebarLink}>
+            <Text style={styles.contactSeparator}>|</Text>
+            <Link src={data.contacts.github} style={styles.link}>
               GitHub ({data.contacts.githubHandle})
             </Link>
-            <Text style={styles.sidebarText}>
-              {pickText(data.contacts.location, locale)}
-            </Text>
-          </View>
-
-          <View style={styles.sidebarSection}>
-            <Text style={styles.sidebarHeading}>
-              {ui.pdf.sectionTechSkills}
-            </Text>
-            {data.resume.techSkills.map((skill) => (
-              <View key={skill} style={styles.bulletRow}>
-                <Text style={styles.bulletDot}>•</Text>
-                <Text style={styles.sidebarText}>{skill}</Text>
-              </View>
-            ))}
-          </View>
-
-          <View style={styles.sidebarSection}>
-            <Text style={styles.sidebarHeading}>
-              {ui.pdf.sectionSoftSkills}
-            </Text>
-            {softSkills.map((skill) => (
-              <View key={skill} style={styles.bulletRow}>
-                <Text style={styles.bulletDot}>•</Text>
-                <Text style={styles.sidebarText}>{skill}</Text>
-              </View>
-            ))}
-          </View>
-
-          <View style={styles.sidebarSection}>
-            <Text style={styles.sidebarHeading}>{ui.pdf.sectionLanguages}</Text>
-            {data.resume.languages.map((lang) => (
-              <View key={lang.name.en} style={styles.bulletRow}>
-                <Text style={styles.bulletDot}>•</Text>
-                <Text style={styles.sidebarText}>
-                  {pickText(lang.name, locale)} — {pickText(lang.level, locale)}
-                </Text>
-              </View>
-            ))}
+            <Text style={styles.contactSeparator}>|</Text>
+            <Link src={data.contacts.telegram} style={styles.link}>
+              Telegram ({data.contacts.telegramHandle})
+            </Link>
           </View>
         </View>
 
-        {/* Main Right Column */}
-        <View style={styles.main}>
-          <View style={styles.headerBlock}>
-            <Text style={styles.name}>
-              {pickText(data.profile.name, locale)}
-            </Text>
-            <Text style={styles.roleBadge}>
-              {pickText(data.profile.role, locale)}
-            </Text>
-          </View>
+        {/* Professional Summary */}
+        <View style={styles.section}>
+          <Text style={styles.sectionHeading}>{ui.pdf.sectionSummary}</Text>
+          <Text style={styles.paragraph}>
+            {pickText(data.profile.summary, locale)}
+          </Text>
+        </View>
 
-          <View style={styles.section}>
-            <Text style={styles.sectionHeading}>{ui.pdf.sectionSummary}</Text>
-            <Text style={styles.summaryText}>
-              {pickText(data.profile.summary, locale)}
-            </Text>
-          </View>
+        {/* Technical Skills */}
+        <View style={styles.section}>
+          <Text style={styles.sectionHeading}>{ui.pdf.sectionTechSkills}</Text>
+          <Text style={styles.inlineListText}>
+            {data.resume.techSkills.join(" • ")}
+          </Text>
+        </View>
 
-          <View style={styles.section}>
-            <Text style={styles.sectionHeading}>{ui.pdf.sectionProjects}</Text>
-            {data.projects.map((project) => (
-              <View key={project.id} style={styles.projectItem} wrap={false}>
-                <View style={styles.projectHeader}>
-                  <Text style={styles.projectTitle}>
-                    {pickText(project.title, locale)}
-                  </Text>
-                  <View style={styles.projectLinksRow}>
-                    <Link src={project.liveUrl} style={styles.projectLink}>
-                      {ui.pdf.liveLabel}
-                    </Link>
-                    <Link src={project.githubUrl} style={styles.projectLink}>
-                      {ui.pdf.repoLabel}
-                    </Link>
-                  </View>
-                </View>
-                <Text style={styles.projectMeta}>
-                  {pickText(project.role, locale)} •{" "}
-                  {project.techStack.join(", ")}
+        {/* Project Experience */}
+        <View style={styles.section}>
+          <Text style={styles.sectionHeading}>{ui.pdf.sectionProjects}</Text>
+          {data.projects.map((project) => (
+            <View key={project.id} style={styles.itemBlock} wrap={false}>
+              <View style={styles.itemHeaderRow}>
+                <Text style={styles.itemTitle}>
+                  {pickText(project.title, locale)} —{" "}
+                  {pickText(project.role, locale)}
                 </Text>
-                <Text style={styles.projectSummary}>
+                <Text style={styles.itemDate}>{project.year}</Text>
+              </View>
+
+              <Text style={styles.itemSubline}>
+                <Text style={styles.boldLabel}>{stackLabel}</Text>
+                {project.techStack.join(", ")}
+              </Text>
+
+              <View style={styles.bulletRow}>
+                <Text style={styles.bulletMarker}>•</Text>
+                <Text style={styles.bulletText}>
                   {pickText(project.summary, locale)}
                 </Text>
               </View>
-            ))}
-          </View>
 
-          <View style={styles.section}>
-            <Text style={styles.sectionHeading}>{ui.pdf.sectionEducation}</Text>
-            {data.resume.education.map((edu) => (
-              <View key={edu.id} style={styles.eduItem} wrap={false}>
-                <Text style={styles.eduInstitution}>
+              <View style={styles.projectLinksRow}>
+                <Link src={project.liveUrl} style={styles.link}>
+                  {ui.pdf.liveLabel}: {project.liveUrl}
+                </Link>
+                <Link src={project.githubUrl} style={styles.link}>
+                  {ui.pdf.repoLabel}: {project.githubUrl}
+                </Link>
+              </View>
+            </View>
+          ))}
+        </View>
+
+        {/* Education */}
+        <View style={styles.section}>
+          <Text style={styles.sectionHeading}>{ui.pdf.sectionEducation}</Text>
+          {data.resume.education.map((edu) => (
+            <View key={edu.id} style={styles.itemBlock} wrap={false}>
+              <View style={styles.itemHeaderRow}>
+                <Text style={styles.itemTitle}>
                   {pickText(edu.institution, locale)}
                 </Text>
-                <Text style={styles.eduMeta}>
-                  {pickText(edu.degree, locale)} ({edu.period})
-                </Text>
-                <Text style={styles.eduDetails}>
-                  {pickText(edu.details, locale)}
-                </Text>
+                <Text style={styles.itemDate}>{edu.period}</Text>
               </View>
-            ))}
-          </View>
+              <Text style={styles.itemSubline}>
+                <Text style={styles.boldLabel}>
+                  {pickText(edu.degree, locale)}
+                </Text>
+              </Text>
+              <Text style={styles.paragraph}>
+                {pickText(edu.details, locale)}
+              </Text>
+            </View>
+          ))}
+        </View>
+
+        {/* Soft Skills */}
+        <View style={styles.section} wrap={false}>
+          <Text style={styles.sectionHeading}>{ui.pdf.sectionSoftSkills}</Text>
+          <Text style={styles.inlineListText}>{softSkills.join(" • ")}</Text>
+        </View>
+
+        {/* Languages */}
+        <View style={styles.section} wrap={false}>
+          <Text style={styles.sectionHeading}>{ui.pdf.sectionLanguages}</Text>
+          <Text style={styles.inlineListText}>
+            {data.resume.languages
+              .map(
+                (lang) =>
+                  `${pickText(lang.name, locale)}: ${pickText(lang.level, locale)}`
+              )
+              .join("  |  ")}
+          </Text>
         </View>
       </Page>
     </Document>

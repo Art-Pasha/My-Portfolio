@@ -17,5 +17,5 @@ export function buildResumeFileName(nameEn: string, locale: Locale): string {
     .replace(/[^a-zA-Z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "");
   const suffix = locale.toUpperCase();
-  return `${safeName || "Resume"}-Resume-${suffix}.pdf`;
+  return `${safeName || "Resume"}-ATS-Resume-${suffix}.pdf`;
 }
