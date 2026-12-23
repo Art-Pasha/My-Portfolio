@@ -63,6 +63,46 @@ export interface UiStrings {
     builtWith: string;
     rights: string;
   };
+  owner: {
+    triggerLogin: string;
+    triggerPanel: string;
+    barBadge: string;
+    addProjectBtn: string;
+    editProfileBtn: string;
+    logoutBtn: string;
+    modalLoginTitle: string;
+    modalLoginHint: string;
+    passwordLabel: string;
+    passwordPlaceholder: string;
+    loginSubmit: string;
+    loggingIn: string;
+    tabNewProject: string;
+    tabContactsPhoto: string;
+    fieldTitleEn: string;
+    fieldTitleUa: string;
+    fieldRoleEn: string;
+    fieldRoleUa: string;
+    fieldSummaryEn: string;
+    fieldSummaryUa: string;
+    fieldCategories: string;
+    fieldTechStack: string;
+    fieldLiveUrl: string;
+    fieldGithubUrl: string;
+    fieldYear: string;
+    fieldPreviewImage: string;
+    fieldAvatarImage: string;
+    uploadHint: string;
+    publishProjectBtn: string;
+    saveContactsBtn: string;
+    publishing: string;
+    publishedGitHub: string;
+    publishedLocal: string;
+    deleteProjectBtn: string;
+    deleteConfirm: string;
+    closeModal: string;
+    viewCommit: string;
+    notConfiguredHint: string;
+  };
 }
 
 export const UI_DICTIONARY: Record<Locale, UiStrings> = {
@@ -132,6 +172,50 @@ export const UI_DICTIONARY: Record<Locale, UiStrings> = {
       builtWith: "Built with Next.js & TypeScript • BB 2021 Pink & Mint Edition",
       rights: "All rights reserved.",
     },
+    owner: {
+      triggerLogin: "Owner",
+      triggerPanel: "Owner Panel",
+      barBadge: "Owner Mode Active",
+      addProjectBtn: "+ Add Project",
+      editProfileBtn: "Contacts & Photo",
+      logoutBtn: "Log out",
+      modalLoginTitle: "Owner Sign In",
+      modalLoginHint:
+        "Sign in with your owner password to add/remove projects, update contacts, or replace your profile photo.",
+      passwordLabel: "Owner Password",
+      passwordPlaceholder: "Enter ADMIN_PASSWORD",
+      loginSubmit: "Sign In",
+      loggingIn: "Signing in...",
+      tabNewProject: "New Project",
+      tabContactsPhoto: "Contacts & Photo",
+      fieldTitleEn: "Project Title (EN) *",
+      fieldTitleUa: "Project Title (UA)",
+      fieldRoleEn: "Your Role (EN) *",
+      fieldRoleUa: "Your Role (UA)",
+      fieldSummaryEn: "Description (EN) *",
+      fieldSummaryUa: "Description (UA)",
+      fieldCategories: "Categories *",
+      fieldTechStack: "Tech Stack (comma-separated) *",
+      fieldLiveUrl: "Live Site URL (https://...) *",
+      fieldGithubUrl: "GitHub Repo URL (https://github.com/...) *",
+      fieldYear: "Year",
+      fieldPreviewImage: "Project Preview Image (PNG, JPG, WEBP, SVG — max 2 MB)",
+      fieldAvatarImage: "Profile Photo (JPG, PNG, WEBP — max 2 MB)",
+      uploadHint: "Optional: if not chosen, a default preview is used.",
+      publishProjectBtn: "Publish Project Card",
+      saveContactsBtn: "Save & Publish",
+      publishing: "Publishing...",
+      publishedGitHub:
+        "Published to GitHub! Vercel will update the live site for everyone in ~40 seconds.",
+      publishedLocal:
+        "Saved locally to content/portfolio.json! Commit & push when ready.",
+      deleteProjectBtn: "Delete",
+      deleteConfirm: "Delete this project card from your portfolio?",
+      closeModal: "Close",
+      viewCommit: "View GitHub Commit",
+      notConfiguredHint:
+        "Set ADMIN_PASSWORD and GITHUB_TOKEN in Vercel Environment Variables (see README.md).",
+    },
   },
   ua: {
     nav: {
@@ -198,6 +282,50 @@ export const UI_DICTIONARY: Record<Locale, UiStrings> = {
     footer: {
       builtWith: "Створено на Next.js та TypeScript • Палітра ББ 2021",
       rights: "Усі права захищено.",
+    },
+    owner: {
+      triggerLogin: "Власник",
+      triggerPanel: "Панель власника",
+      barBadge: "Режим власника активний",
+      addProjectBtn: "+ Додати проєкт",
+      editProfileBtn: "Контакти і фото",
+      logoutBtn: "Вийти",
+      modalLoginTitle: "Вхід для власника",
+      modalLoginHint:
+        "Введіть пароль власника, щоб додавати/видаляти проєкти, змінювати контакти або оновлювати фото профілю.",
+      passwordLabel: "Пароль власника",
+      passwordPlaceholder: "Введіть ADMIN_PASSWORD",
+      loginSubmit: "Увійти",
+      loggingIn: "Вхід...",
+      tabNewProject: "Новий проєкт",
+      tabContactsPhoto: "Контакти і фото",
+      fieldTitleEn: "Назва проєкту (EN) *",
+      fieldTitleUa: "Назва проєкту (UA)",
+      fieldRoleEn: "Ваша роль (EN) *",
+      fieldRoleUa: "Ваша роль (UA)",
+      fieldSummaryEn: "Опис проєкту (EN) *",
+      fieldSummaryUa: "Опис проєкту (UA)",
+      fieldCategories: "Категорії *",
+      fieldTechStack: "Технології (через кому) *",
+      fieldLiveUrl: "Посилання на сайт (https://...) *",
+      fieldGithubUrl: "Посилання на GitHub (https://github.com/...) *",
+      fieldYear: "Рік",
+      fieldPreviewImage: "Картинка-прев'ю проєкту (PNG, JPG, WEBP, SVG — до 2 МБ)",
+      fieldAvatarImage: "Фото профілю (JPG, PNG, WEBP — до 2 МБ)",
+      uploadHint: "Необов'язково: якщо не вибрати, підставиться стандартне прев'ю.",
+      publishProjectBtn: "Опублікувати картку проєкту",
+      saveContactsBtn: "Зберегти та опублікувати",
+      publishing: "Публікація...",
+      publishedGitHub:
+        "Опубліковано в GitHub! Vercel оновить живий сайт для всіх приблизно за 40 секунд.",
+      publishedLocal:
+        "Збережено локально у content/portfolio.json! Закомітьте і запуште, коли будете готові.",
+      deleteProjectBtn: "Видалити",
+      deleteConfirm: "Видалити цю картку проєкту з портфоліо?",
+      closeModal: "Закрити",
+      viewCommit: "Переглянути комміт на GitHub",
+      notConfiguredHint:
+        "Додайте ADMIN_PASSWORD та GITHUB_TOKEN у налаштуваннях Vercel (інструкція в README.md).",
     },
   },
 };
