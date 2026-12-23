@@ -61,7 +61,7 @@ export async function POST(request: Request) {
       const slug = slugifyProjectId(body.payload.titleEn || "project", existingIds);
 
       let previewPublicPath =
-        body.payload.previewImagePath?.trim() || "/images/projects/credhub.svg";
+        body.payload.previewImagePath?.trim() || "/images/projects/credhub.png";
       let extraImage:
         | { repoPath: string; buffer: Buffer; commitMessage: string }
         | undefined;

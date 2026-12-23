@@ -59,6 +59,15 @@ export interface ProjectCategory {
   label: LocalizedText;
 }
 
+export interface ProjectCaseStudy {
+  challenge: LocalizedText;
+  contribution: LocalizedText;
+  highlights: {
+    en: string[];
+    ua: string[];
+  };
+}
+
 export interface ProjectItem {
   id: string;
   title: LocalizedText;
@@ -71,6 +80,7 @@ export interface ProjectItem {
   previewImage: string;
   featured: boolean;
   year: string;
+  caseStudy?: ProjectCaseStudy;
 }
 
 export interface PortfolioData {

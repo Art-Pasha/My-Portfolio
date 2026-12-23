@@ -227,15 +227,39 @@
       ],
       "liveUrl": "https://credhub-psi.vercel.app",
       "githubUrl": "https://github.com/Art-Pasha/CredHub",
-      "previewImage": "/images/projects/credhub.svg",
+      "previewImage": "/images/projects/credhub.png",
       "featured": true,
-      "year": "2026"
+      "year": "2026",
+      "caseStudy": {
+        "challenge": {
+          "en": "Needed a single secure personal cloud dashboard to store, categorize, preview, and share diplomas, certificates, and official documents without juggling scattered folders.",
+          "ua": "Створити єдиний безпечний особистий хмарний дашборд для зберігання, категоризації, перегляду та обміну дипломами, сертифікатами й важливими документами."
+        },
+        "contribution": {
+          "en": "Designed and built the entire full-stack application solo: database schema with Prisma 6 & Supabase, secure session authentication, multi-format document previews, batch ZIP export, temporary read-only share links, expiration alerts, and soft-delete trash.",
+          "ua": "Самостійно спроєктував та реалізував весь full-stack застосунок: схему БД на Prisma 6 та Supabase, захищену авторизацію, прев'ю PDF/Word/Excel, пакетний ZIP-експорт, тимчасові публічні посилання, контроль термінів дії та кошик."
+        },
+        "highlights": {
+          "en": [
+            "Built-in preview for PDF, images, Word (.docx via mammoth), and multi-sheet Excel (.xlsx)",
+            "Batch ZIP archive export with UTF-8 Cyrillic filename support",
+            "Expiring read-only public share links (/share/[token]) with instant revocation",
+            "Covered by 58 passing automated Vitest tests"
+          ],
+          "ua": [
+            "Вбудований перегляд PDF, зображень, Word (.docx через mammoth) та багатоаркушевих Excel (.xlsx)",
+            "Пакетний експорт у ZIP із коректною підтримкою кириличних імен UTF-8",
+            "Тимчасові публічні read-only посилання (/share/[token]) із миттєвим відкликанням",
+            "Покрито 58 автоматичними тестами Vitest"
+          ]
+        }
+      }
     },
     {
       "id": "travel-ukraine",
       "title": {
-        "en": "Travel Ukraine",
-        "ua": "Travel Ukraine"
+        "en": "Travel Ukraine (Eco-Trips)",
+        "ua": "Природні Мандри (Travel Ukraine)"
       },
       "role": {
         "en": "Frontend Developer (Team Final Project)",
@@ -249,9 +273,33 @@
       "techStack": ["Next.js", "React 19", "TypeScript", "CSS", "REST API"],
       "liveUrl": "https://travel-ukraine-final-project-fronte.vercel.app/",
       "githubUrl": "https://github.com/Diliri/travel-ukraine-final-project-frontend",
-      "previewImage": "/images/projects/travel-ukraine.svg",
+      "previewImage": "/images/projects/travel-ukraine.jpg",
       "featured": true,
-      "year": "2026"
+      "year": "2026",
+      "caseStudy": {
+        "challenge": {
+          "en": "Build a collaborative eco-tourism platform for discovering Ukrainian nature routes and traveler stories with full user accounts and responsive layout.",
+          "ua": "Створити командну платформу еко-мандрів Україною зі статтями, маршрутами, акаунтами користувачів та адаптивним інтерфейсом."
+        },
+        "contribution": {
+          "en": "Owned two core modules in the team workflow: the responsive site-wide Footer and the complete User Profile Settings feature — avatar image upload/change, editing user name and email, and secure password update.",
+          "ua": "Відповідав за два ключові модулі в команді: адаптивний футер для всього сайту та повний функціонал редагування профілю користувача — зміна фото (аватара), імені, електронної пошти та пароля."
+        },
+        "highlights": {
+          "en": [
+            "Profile avatar upload with live preview and backend REST API synchronization",
+            "Validated forms for updating name, email, and password with clear user feedback",
+            "Adaptive footer layout consistent across mobile, tablet, and desktop breakpoints",
+            "Git pull-request workflow and code reviews inside a multi-developer team"
+          ],
+          "ua": [
+            "Завантаження та заміна фото профілю із синхронізацією через REST API",
+            "Валідація форм зміни імені, пошти та пароля зі зрозумілим зворотним зв'язком",
+            "Адаптивна верстка футера для мобільних, планшетів та десктопу",
+            "Робота через Git PR та код-рев'ю у складі команди розробників"
+          ]
+        }
+      }
     },
     {
       "id": "rental-car",
@@ -277,9 +325,31 @@
       ],
       "liveUrl": "https://rental-car-ap-pava.vercel.app",
       "githubUrl": "https://github.com/Art-Pasha/rental-car",
-      "previewImage": "/images/projects/rental-car.svg",
+      "previewImage": "/images/projects/rental-car.jpg",
       "featured": true,
-      "year": "2026"
+      "year": "2026",
+      "caseStudy": {
+        "challenge": {
+          "en": "Deliver a sleek, fast car rental catalog where drivers can filter vehicles by brand, hourly rate, and mileage, inspect full specs, and book a car smoothly.",
+          "ua": "Створити швидкий каталог оренди авто з фільтрацією за маркою, ціною та пробігом, детальними картками авто та зручним бронюванням."
+        },
+        "contribution": {
+          "en": "Built the full frontend from scratch on Next.js App Router, React 19, TypeScript, and TanStack Query with server-cached catalog queries, favorites, and validated booking forms.",
+          "ua": "Повністю розробив фронтенд на Next.js App Router, React 19, TypeScript і TanStack Query із кешуванням запитів каталогу, збереженням обраного та валідацією форм бронювання."
+        },
+        "highlights": {
+          "en": [
+            "Multi-criteria filtering by brand, rental price, and mileage range",
+            "TanStack Query caching & pagination for snappy catalog browsing",
+            "Booking form validation powered by React Hook Form + toast confirmations"
+          ],
+          "ua": [
+            "Багатокритеріальна фільтрація за маркою, ціною за годину та пробігом",
+            "Кешування запитів і пагінація через TanStack Query",
+            "Валідація форми бронювання на React Hook Form із toast-підтвердженнями"
+          ]
+        }
+      }
     },
     {
       "id": "notehub",
@@ -305,9 +375,31 @@
       ],
       "liveUrl": "https://09-auth-psi-one.vercel.app",
       "githubUrl": "https://github.com/Art-Pasha/09-auth",
-      "previewImage": "/images/projects/notehub.svg",
+      "previewImage": "/images/projects/notehub.png",
       "featured": true,
-      "year": "2026"
+      "year": "2026",
+      "caseStudy": {
+        "challenge": {
+          "en": "Evolve a simple note organizer into a full Next.js App Router application supporting protected user sessions, fast tag filtering, draft persistence, and clean modal URLs.",
+          "ua": "Перетворити простий менеджер нотаток на повноцінний Next.js App Router застосунок із захищеною авторизацією, фільтрацією за тегами, чернетками та модальними маршрутами."
+        },
+        "contribution": {
+          "en": "Implemented the full architectural progression: SSR data prefetching, intercepting & parallel modal routes, authentication guards, Zustand persist draft storage, and React 19 form actions.",
+          "ua": "Реалізував всю архітектуру: SSR-префетч даних, паралельні та перехоплювальні маршрути, захист приватних сторінок, автозбереження чернеток у Zustand persist та React 19 formAction."
+        },
+        "highlights": {
+          "en": [
+            "Protected authentication flows and user profile management",
+            "Parallel, intercepting, and catch-all dynamic routes in Next.js App Router",
+            "Zustand persist middleware preventing loss of unsaved note drafts"
+          ],
+          "ua": [
+            "Захищена авторизація та керування профілем користувача",
+            "Паралельні, перехоплювальні та catch-all маршрути в Next.js App Router",
+            "Zustand persist middleware для збереження незавершених чернеток"
+          ]
+        }
+      }
     },
     {
       "id": "movie-search",
@@ -333,9 +425,31 @@
       ],
       "liveUrl": "https://04-react-query-ap-pava.vercel.app",
       "githubUrl": "https://github.com/Art-Pasha/04-react-query",
-      "previewImage": "/images/projects/movie-search.svg",
+      "previewImage": "/images/projects/movie-search.jpg",
       "featured": false,
-      "year": "2026"
+      "year": "2026",
+      "caseStudy": {
+        "challenge": {
+          "en": "Eliminate redundant API calls and loading jank in a movie discovery SPA backed by the TMDB REST API.",
+          "ua": "Прибрати зайві запити до API та затримки інтерфейсу в SPA-застосунку пошуку фільмів через TMDB REST API."
+        },
+        "contribution": {
+          "en": "Refactored manual useEffect fetching into TanStack Query with typed responses, placeholder data during page transitions, modal details, and react-paginate navigation.",
+          "ua": "Перевів ручні запити useEffect на TanStack Query зі строгою типізацією, плавним перемиканням сторінок через react-paginate та модальним переглядом деталей фільму."
+        },
+        "highlights": {
+          "en": [
+            "Instant cached back/forward page navigation via TanStack Query",
+            "Strictly typed TMDB REST API client in TypeScript",
+            "Clean responsive poster grid and movie details modal"
+          ],
+          "ua": [
+            "Миттєва навігація кешованими сторінками через TanStack Query",
+            "Строго типізований клієнт TMDB REST API на TypeScript",
+            "Адаптивна сітка постерів і модальне вікно деталей фільму"
+          ]
+        }
+      }
     },
     {
       "id": "paws-hut",
@@ -355,31 +469,75 @@
       "techStack": ["HTML5", "CSS3", "JavaScript", "SweetAlert2"],
       "liveUrl": "https://diliri.github.io/js-project-dream-team-6/",
       "githubUrl": "https://github.com/Diliri/js-project-dream-team-6",
-      "previewImage": "/images/projects/paws-hut.svg",
+      "previewImage": "/images/projects/paws-hut.jpg",
       "featured": false,
-      "year": "2026"
+      "year": "2026",
+      "caseStudy": {
+        "challenge": {
+          "en": "Create an empathetic, mobile-friendly animal shelter website enabling visitors to browse pets and submit adoption requests reliably.",
+          "ua": "Створити зручний адаптивний сайт притулку для тварин, де відвідувачі можуть знайомитися з улюбленцями та залишати заявки на адопцію."
+        },
+        "contribution": {
+          "en": "Built the responsive footer and the adaptive modal subsystem (Pet Details Modal + Adoption Order Modal) with POST submission, conditional payload fields, CSS spinner, scroll lock, and SweetAlert2 confirmations.",
+          "ua": "Реалізував адаптивний футер і систему модальних вікон (деталі тварини + форма заявки на адопцію) з POST-запитом, умовними полями payload, CSS-спінером, блокуванням скролу та сповіщеннями SweetAlert2."
+        },
+        "highlights": {
+          "en": [
+            "Adaptive dual-modal system with keyboard Escape & backdrop close",
+            "POST request submission with loading spinner and SweetAlert2 confirmation",
+            "Iteratively refined through mentor code reviews"
+          ],
+          "ua": [
+            "Адаптивна система двох модальних вікон із закриттям по Escape та кліку на фон",
+            "POST-відправка форми зі спінером завантаження та SweetAlert2",
+            "Ітеративне доопрацювання за фідбеком ментора"
+          ]
+        }
+      }
     },
     {
       "id": "mixture-of-enthusiasm",
       "title": {
-        "en": "Mixture of Enthusiasm",
-        "ua": "Mixture of Enthusiasm"
+        "en": "YogaBloom (Mixture of Enthusiasm)",
+        "ua": "YogaBloom (Mixture of Enthusiasm)"
       },
       "role": {
         "en": "Frontend Developer (Team Project)",
         "ua": "Frontend розробник (Командний проєкт)"
       },
       "summary": {
-        "en": "One-page responsive landing site built collaboratively during GoIT coursework. Contributed section markup, adaptive styling, interactive JavaScript behavior, and GitHub Actions auto-deployment.",
-        "ua": "Односторінковий адаптивний лендінг, створений у команді під час навчання в GoIT. Реалізував верстку секцій, стилізацію, інтерактивну логіку на JavaScript та автодеплой через GitHub Actions."
+        "en": "One-page responsive yoga studio landing site built collaboratively during GoIT coursework. Contributed section markup, adaptive styling, interactive JavaScript behavior, and GitHub Actions auto-deployment.",
+        "ua": "Односторінковий адаптивний лендінг йога-студії, створений у команді під час навчання в GoIT. Реалізував верстку секцій, стилізацію, інтерактивну логіку на JavaScript та автодеплой через GitHub Actions."
       },
       "categories": ["team", "vanilla"],
       "techStack": ["HTML5", "CSS3", "JavaScript", "Vite", "GitHub Actions"],
       "liveUrl": "https://art-pasha.github.io/Mixture-of-Enthusiasm-clone/",
       "githubUrl": "https://github.com/Art-Pasha/Mixture-of-Enthusiasm-clone",
-      "previewImage": "/images/projects/mixture.svg",
+      "previewImage": "/images/projects/mixture.jpg",
       "featured": false,
-      "year": "2026"
+      "year": "2026",
+      "caseStudy": {
+        "challenge": {
+          "en": "Deliver a pixel-accurate responsive landing page collaboratively across multiple developers with automated builds.",
+          "ua": "Зверстати точний за макетом адаптивний лендінг у команді з кількох розробників із налаштованою автоматичною збіркою."
+        },
+        "contribution": {
+          "en": "Developed semantic HTML5 section markup, responsive CSS layouts, interactive JavaScript controls, and maintained a working GitHub Actions deployment pipeline.",
+          "ua": "Розробив семантичну верстку секцій, адаптивну стилізацію, інтерактивну поведінку на JavaScript та стабільний автодеплой через GitHub Actions."
+        },
+        "highlights": {
+          "en": [
+            "Pixel-accurate responsive layout from 320px mobile to desktop",
+            "Modular Vite bundling and automated GitHub Pages CI/CD",
+            "Collaborative Git branching and conflict resolution"
+          ],
+          "ua": [
+            "Точна адаптивна верстка від 320px до десктопу",
+            "Модульна збірка на Vite та автодеплой на GitHub Pages",
+            "Командна робота з гілками Git та код-рев'ю"
+          ]
+        }
+      }
     }
   ]
 }
