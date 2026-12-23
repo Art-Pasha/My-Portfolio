@@ -1,8 +1,8 @@
 # PROGRESS.md
 
 ## Текущий статус
-- **Этап:** Завершены задачи `T6`, `T7`, `T8`, `T9` (все 4 основные UI-секции сайта + Footer).
-- **Следующая задача:** `T10` — генератор PDF-резюме через `@react-pdf/renderer` с поддержкой `EN / UA`, кириллицы и фото профиля.
+- **Этап:** Завершена задача `T10` (генератор PDF-резюме через `@react-pdf/renderer` с поддержкой `EN / UA`, кириллицы и фото профиля).
+- **Следующая задача:** `T11` и `T12` — сборка главной страницы, метаданные/favicon, проверка `lint` / `typecheck` / `test` / `build`, проверка адаптивности (`320px–1440px`) и `README.md`.
 
 ## Завершённые задачи
 - **[Подготовка] Согласование требований и создание документации**
@@ -23,6 +23,8 @@
   - Созданы словарь `src/lib/i18n.ts`, провайдер `src/components/LanguageProvider.tsx` (сохраняет язык в `localStorage` и синхронизирует `<html lang>`), компонент `src/components/Header.tsx` с мобильным меню от `320px` и тесты `tests/i18n.test.ts`.
 - **[T6–T9] Основные UI-секции («Обо мне», «Резюме», «Проекты», «Контакты» + Footer)**
   - Созданы `AboutSection.tsx` (фото в рамке ББ 2021, статус, Summary, сильные стороны), `ResumeSection.tsx` (Tech/Soft Skills, образование, языки), `ProjectsSection.tsx` (6 проектов с картинками-превью, фильтрацией по категориям и кликабельными ссылками Live/GitHub), `ContactsSection.tsx` и `Footer.tsx`.
+- **[T10] Генератор PDF-резюме (`@react-pdf/renderer`)**
+  - Созданы `src/lib/pdfHelpers.ts`, `src/components/pdf/ResumePdfDocument.tsx`, `src/components/DownloadPdfButton.tsx` (динамический импорт на клиенте, мгновенное скачивание `.pdf`, локальный шрифт `Noto Sans` для кириллицы и украинских символов, синхронизация с `content/portfolio.json` и фото) и тесты `tests/pdf-helpers.test.ts`.
 
 ## Принятые решения по ходу
 1. **Хранение данных без кода:** все контакты, резюме, проекты и путь к фото вынесены в `content/portfolio.json` — редактирование не требует правки `.tsx`.
