@@ -60,7 +60,6 @@ export interface UiStrings {
     repoLabel: string;
   };
   footer: {
-    builtWith: string;
     rights: string;
   };
   owner: {
@@ -169,7 +168,6 @@ export const UI_DICTIONARY: Record<Locale, UiStrings> = {
       repoLabel: "GitHub",
     },
     footer: {
-      builtWith: "Built with Next.js & TypeScript • BB 2021 Pink & Mint Edition",
       rights: "All rights reserved.",
     },
     owner: {
@@ -199,7 +197,7 @@ export const UI_DICTIONARY: Record<Locale, UiStrings> = {
       fieldLiveUrl: "Live Site URL (https://...) *",
       fieldGithubUrl: "GitHub Repo URL (https://github.com/...) *",
       fieldYear: "Year",
-      fieldPreviewImage: "Project Preview Image (PNG, JPG, WEBP, SVG — max 2 MB)",
+      fieldPreviewImage: "Project Preview Image (PNG, JPG, WEBP — max 2 MB)",
       fieldAvatarImage: "Profile Photo (JPG, PNG, WEBP — max 2 MB)",
       uploadHint: "Optional: if not chosen, a default preview is used.",
       publishProjectBtn: "Publish Project Card",
@@ -280,7 +278,6 @@ export const UI_DICTIONARY: Record<Locale, UiStrings> = {
       repoLabel: "GitHub",
     },
     footer: {
-      builtWith: "Створено на Next.js та TypeScript • Палітра ББ 2021",
       rights: "Усі права захищено.",
     },
     owner: {
@@ -310,7 +307,7 @@ export const UI_DICTIONARY: Record<Locale, UiStrings> = {
       fieldLiveUrl: "Посилання на сайт (https://...) *",
       fieldGithubUrl: "Посилання на GitHub (https://github.com/...) *",
       fieldYear: "Рік",
-      fieldPreviewImage: "Картинка-прев'ю проєкту (PNG, JPG, WEBP, SVG — до 2 МБ)",
+      fieldPreviewImage: "Картинка-прев'ю проєкту (PNG, JPG, WEBP — до 2 МБ)",
       fieldAvatarImage: "Фото профілю (JPG, PNG, WEBP — до 2 МБ)",
       uploadHint: "Необов'язково: якщо не вибрати, підставиться стандартне прев'ю.",
       publishProjectBtn: "Опублікувати картку проєкту",

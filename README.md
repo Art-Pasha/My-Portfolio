@@ -1,109 +1,128 @@
-# Портфолио и резюме — Pavlo Artemenko
+<div align="center">
 
-Сайт-портфолио и интерактивное резюме на **Next.js (App Router) + React 19 + TypeScript**, готовое к бесплатному деплою на **Vercel**.
+# Pavlo Artemenko — Portfolio & Interactive ATS Resume
 
-- Двуязычный интерфейс и PDF-резюме (**EN / UA**) с сохранением выбранного языка.
-- Мгновенное скачивание **ATS-совместимого PDF-резюме** через `@react-pdf/renderer` (одноколоночный формат без фото и декоративных блоков, стандартные заголовки для парсеров, кириллица `Noto Sans`, кликабельные ссылки) прямо из данных сайта.
-- Градиентная палитра в цветах камуфляжа **KorbenDallas & Amway921 (ББ 2021)** (розово-малиновый + светло-зелёный на контрастной тёмной базе).
-- Гумовый адаптивный дизайн от **320 px** до ПК без горизонтального скролла.
+**Junior Frontend / Fullstack Developer • React 19 • Next.js • TypeScript**
 
----
+[![Next.js](https://img.shields.io/badge/Next.js-15-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)](https://nextjs.org/)
+[![React](https://img.shields.io/badge/React-19-149ECA?style=for-the-badge&logo=react&logoColor=white)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.7-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Vitest](https://img.shields.io/badge/Tests-24%20passing-4ADE80?style=for-the-badge&logo=vitest&logoColor=black)](#local-setup--testing)
+[![Vercel](https://img.shields.io/badge/Hosted%20on-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://vercel.com/)
 
-## Как обновлять сайт БЕЗ редактирования кода
+[About](#about-the-project) •
+[Key Features](#key-features) •
+[Featured Projects](#featured-projects) •
+[Tech Stack](#tech-stack--architecture) •
+[Security](#security-highlights) •
+[Local Setup](#local-setup--testing) •
+[Contacts](#contacts)
 
-Есть два удобных способа — **прямо на сайте (в 1 клик)** или через файл **`content/portfolio.json`**.
-
----
-
-### Способ 1 (Самый удобный): Режим владельца прямо на сайте
-
-Вы можете **создавать и удалять карточки проектов** (с загрузкой картинки-превью), а также **менять контакты и фото профиля** прямо в браузере на своём живом сайте — изменения автоматически коммитятся в `Art-Pasha/My-Portfolio`, и Vercel сам обновляет сайт для всех посетителей за ~40 секунд.
-
-#### Разовая настройка на Vercel (занимает 2 минуты, 0 \$):
-1. На GitHub откройте **Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token**:
-   - **Repository access:** выберите **Only select repositories** → `Art-Pasha/My-Portfolio`.
-   - **Permissions → Repository permissions → Contents:** выберите **Read and write**.
-   - Нажмите **Generate token** и скопируйте токен (`github_pat_...`).
-2. На Vercel откройте ваш проект → **Settings → Environment Variables** и добавьте 2 переменные (пример см. в `.env.example`):
-   - `ADMIN_PASSWORD` — придумайте ваш личный пароль для входа в Режим владельца.
-   - `GITHUB_TOKEN` — вставьте скопированный токен с GitHub.
-3. Нажмите **Redeploy** (один раз после добавления переменных).
-
-#### Как пользоваться:
-1. Пролистайте в самый низ сайта (Footer) и нажмите иконку замка **Owner / Власник**.
-2. Введите ваш `ADMIN_PASSWORD`.
-3. Сверху появится панель владельца:
-   - **+ Add Project / + Додати проєкт** — заполните название, роль, описание (`EN`/`UA`), категории, стек, ссылки `Live` / `GitHub`, выберите картинку-превью и нажмите **Publish**.
-   - **Contacts & Photo / Контакти і фото** — измените email, телефон, соцсети, локацию или загрузите новое фото профиля и нажмите **Save & Publish**.
-   - На карточках проектов появится кнопка **Delete / Видалити** (видна только вам).
+</div>
 
 ---
 
-### Способ 2: Редактирование файла `content/portfolio.json` напрямую
+## About the Project
 
-Все данные сайта и PDF-резюме хранятся в одном файле — **`content/portfolio.json`**. После изменения и пуша в GitHub (`main`) Vercel автоматически обновит сайт за ~1 минуту.
+Personal developer portfolio and interactive resume for **Pavlo Artemenko** — a Junior Frontend / Fullstack Developer based in **Odesa, Ukraine**.
 
-### 1. Поменять контакты (email, телефон, Telegram, LinkedIn, GitHub)
-Откройте `content/portfolio.json` (локально или прямо на сайте GitHub через кнопку ✏️ **Edit**) и отредактируйте блок `"contacts"`:
-```json
-"contacts": {
-  "email": "artemnko67@gmail.com",
-  "phone": "+38 098 315 33 86",
-  "telegram": "https://t.me/PashaArtem",
-  "telegramHandle": "@PashaArtem",
-  "linkedin": "https://www.linkedin.com/in/pasha-artemenko-8a3a64413/",
-  "github": "https://github.com/Art-Pasha",
-  "githubHandle": "Art-Pasha"
-}
-```
-Новые контакты автоматически обновятся и на сайте, и внутри скачиваемого PDF.
-
-### 2. Поменять фото профиля
-- **Самый простой способ:** замените файл `public/images/avatar.jpg` на новое фото с тем же именем.
-- **Альтернатива:** загрузите новый файл в `public/images/` (например, `public/images/photo-2026.jpg`) и укажите путь `"avatar": "/images/photo-2026.jpg"` в `content/portfolio.json`.
-
-Новое фото сразу появится в разделе «Обо мне» (в ATS-версии PDF фото намеренно не добавляется по стандарту ATS).
-
-### 3. Добавить новый проект (с превью-картинкой)
-1. Положите картинку-превью (`.png`, `.jpg`, `.webp` или `.svg`, желательно `16:10`) в папку `public/images/projects/`.
-2. Добавьте новый объект в массив `"projects"` в `content/portfolio.json`:
-```json
-{
-  "id": "my-new-project",
-  "title": { "en": "Project Name", "ua": "Назва проєкту" },
-  "role": { "en": "Frontend Developer", "ua": "Frontend розробник" },
-  "summary": { "en": "Short English description.", "ua": "Короткий опис українською." },
-  "categories": ["nextjs", "react"],
-  "techStack": ["Next.js", "TypeScript"],
-  "liveUrl": "https://my-project.vercel.app",
-  "githubUrl": "https://github.com/Art-Pasha/my-new-project",
-  "previewImage": "/images/projects/my-new-project.png",
-  "featured": false,
-  "year": "2026"
-}
-```
-Доступные `categories`: `"fullstack"`, `"nextjs"`, `"react"`, `"team"`, `"vanilla"` (новые категории можно добавить в массив `"projectCategories"`).
-
-### 4. Обновить навыки, образование или «Обо мне»
-Отредактируйте соответствующие массивы в разделах `"profile"` и `"resume"` файла `content/portfolio.json`.
+The site is designed for recruiters, engineering managers, and visitors to quickly review technical skills, explore live applications and source code, switch between **English (`EN`)** and **Ukrainian (`UA`)**, and download an up-to-date **ATS-compliant PDF resume** in a single click.
 
 ---
 
-## Локальный запуск и проверка (Windows PowerShell)
+## Key Features
 
-```powershell
-npm.cmd install
-npm.cmd run dev        # http://localhost:3000
-npm.cmd test           # тесты Vitest (валидация данных, переводы, PDF)
-npx.cmd tsc --noEmit   # проверка типов TypeScript
-npm.cmd run lint       # проверка ESLint
-npm.cmd run build      # финальная production-сборка для Vercel
+- **Instant Standard ATS PDF Resume (`@react-pdf/renderer`):**
+  - Generates a clean, single-column, white-background ATS-friendly PDF resume directly from the live portfolio dataset (`content/portfolio.json`).
+  - Supports both **English** and **Ukrainian** (with embedded `Noto Sans` Cyrillic fonts, selectable Unicode text, and clickable hyperlinks).
+  - Dynamically imported only on click, keeping the initial page bundle lightweight (`116 kB` First Load JS).
+- **Interactive Project Showcase:**
+  - Category filtering (`All`, `Fullstack`, `Next.js`, `React`, `Team Projects`, `HTML / CSS / JS`).
+  - Visual preview cards, role breakdown, technology stack badges, and direct clickable links to **Live Demos** and **GitHub repositories**.
+- **Bilingual Interface (`EN / UA`):**
+  - Full interface, resume, project descriptions, and PDF output switch seamlessly between English and Ukrainian with `localStorage` persistence.
+- **Fluid Responsive Design (`320px` → Desktop):**
+  - Mobile-first fluid layout using CSS `clamp()` and responsive grids with zero horizontal overflow from `320px` smartphones up to wide desktop monitors.
+- **Zero-Database Content Architecture:**
+  - Powered by a single validated JSON data source (`content/portfolio.json`) with an authenticated Owner Mode for publishing new projects or updating contacts/photo via GitHub API and automatic Vercel redeployments.
+
+---
+
+## Featured Projects
+
+| Project | Role & Highlights | Tech Stack | Links |
+|---|---|---|---|
+| **CredHub** | Personal cloud vault for diplomas & documents with PDF/Word/Excel previews, ZIP export, share links, and 58 Vitest tests | Next.js 15, React 19, TypeScript, Prisma 6, Supabase, Vitest | [Live Demo](https://credhub-psi.vercel.app) • [GitHub](https://github.com/Art-Pasha/CredHub) |
+| **Travel Ukraine** | Team final project — built responsive Footer & User Profile editor (avatar, name, email, password) | Next.js, React 19, TypeScript, CSS, REST API | [Live Demo](https://travel-ukraine-final-project-fronte.vercel.app/) • [GitHub](https://github.com/Diliri/travel-ukraine-final-project-frontend) |
+| **RentalCar** | Car rental catalog with filtering, vehicle details, booking validation, and toast feedback | Next.js, React 19, TypeScript, TanStack Query, React Hook Form | [Live Demo](https://rental-car-ap-pava.vercel.app) • [GitHub](https://github.com/Art-Pasha/rental-car) |
+| **NoteHub** | Full-stack note app with Auth, SSR, parallel/intercepting routes, Zustand persist, and React 19 actions | Next.js, React 19, TypeScript, Zustand, Auth / SSR | [Live Demo](https://09-auth-psi-one.vercel.app) • [GitHub](https://github.com/Art-Pasha/09-auth) |
+| **Movie Search App** | TMDB movie search SPA with TanStack Query caching and pagination | React, TypeScript, TanStack Query, react-paginate | [Live Demo](https://04-react-query-ap-pava.vercel.app) • [GitHub](https://github.com/Art-Pasha/04-react-query) |
+| **Paws' Hut / Хатинка Лапок** | Team pet adoption site — built responsive footer and adaptive modal system with POST requests & SweetAlert2 | HTML5, CSS3, JavaScript, SweetAlert2 | [Live Demo](https://diliri.github.io/js-project-dream-team-6/) • [GitHub](https://github.com/Diliri/js-project-dream-team-6) |
+| **Mixture of Enthusiasm** | Collaborative responsive landing page with interactive JS & GitHub Actions auto-deploy | HTML5, CSS3, JavaScript, Vite | [Live Demo](https://art-pasha.github.io/Mixture-of-Enthusiasm-clone/) • [GitHub](https://github.com/Art-Pasha/Mixture-of-Enthusiasm-clone) |
+
+---
+
+## Tech Stack & Architecture
+
+- **Framework:** Next.js 15 (App Router) + React 19
+- **Language:** TypeScript (strict mode)
+- **PDF Engine:** `@react-pdf/renderer` (client-side dynamic import + local `Noto Sans` TTF fonts)
+- **Styling:** Custom CSS with fluid `clamp()` typography and responsive grid breakpoints from `320px`
+- **Icons:** `lucide-react`
+- **Testing:** Vitest (data integrity, i18n completeness, PDF helpers, auth/session tokens, mutation validation, and security checks)
+- **Deployment:** Vercel (static prerendered frontend + serverless API routes)
+
+```text
+├── content/portfolio.json        # Single structured data source (EN & UA)
+├── public/
+│   ├── fonts/                    # Local Noto Sans TTF fonts (Latin + Cyrillic)
+│   └── images/                   # Profile portrait and project preview cards
+├── src/
+│   ├── app/                      # Next.js App Router pages, styles & API routes
+│   ├── components/               # UI sections, Owner Panel modal & ATS PDF generator
+│   ├── lib/                      # Data validation, i18n, auth, rate limiter & publisher
+│   └── types/                    # Strict TypeScript interfaces
+└── tests/                        # Automated Vitest test suites
 ```
 
 ---
 
-## Деплой на Vercel
+## Security Highlights
 
-1. Репозиторий уже привязан к `https://github.com/Art-Pasha/My-Portfolio.git`.
-2. На [vercel.com](https://vercel.com) выберите **Add New → Project**, подключите `Art-Pasha/My-Portfolio`.
-3. В разделе **Environment Variables** добавьте `ADMIN_PASSWORD` и `GITHUB_TOKEN` (если хотите создавать проекты и менять контакты/фото прямо на сайте) и нажмите **Deploy**.
+- **HTTP Security Headers:** `Strict-Transport-Security`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, and `Permissions-Policy`.
+- **Authentication & Sessions:** Timing-safe password verification (`crypto.timingSafeEqual`) with HMAC-SHA256 signed `HttpOnly`, `SameSite=Lax`, `Secure` cookies.
+- **Brute-Force & CSRF Protection:** Per-IP login rate limiting (`429 Too Many Requests` + `Retry-After`) and strict same-origin `Origin`/`Host` verification on mutating endpoints.
+- **Upload & URL Validation:** Raster-only image uploads (`PNG`, `JPG`, `WEBP`, max 2 MB) verified by binary magic bytes (blocking SVG script injection and spoofed files), plus strict `https://` URL parsing.
+- **No Exposed Secrets:** Environment variables (`.env*`) are excluded from version control; see `.env.example` for optional deployment configuration (`ADMIN_PASSWORD`, `GITHUB_TOKEN`).
+
+---
+
+## Local Setup & Testing
+
+```bash
+# 1. Install dependencies
+npm install
+
+# 2. Run development server (http://localhost:3000)
+npm run dev
+
+# 3. Run automated tests, typecheck, lint, and production build
+npm test
+npm run typecheck
+npm run lint
+npm run build
+```
+
+> On Windows PowerShell with restricted script policy, use `npm.cmd` / `npx.cmd`.
+
+---
+
+## Contacts
+
+Open to **Junior Frontend / Fullstack Developer** opportunities (remote or hybrid in Odesa, Ukraine):
+
+- **Email:** [artemnko67@gmail.com](mailto:artemnko67@gmail.com)
+- **Telegram:** [@PashaArtem](https://t.me/PashaArtem)
+- **LinkedIn:** [Pavlo Artemenko](https://www.linkedin.com/in/pasha-artemenko-8a3a64413/)
+- **GitHub:** [Art-Pasha](https://github.com/Art-Pasha)
+- **Phone:** +38 098 315 33 86

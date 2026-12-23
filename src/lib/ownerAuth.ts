@@ -65,3 +65,19 @@ export function isOwnerCookieValid(cookieValue: string | undefined): boolean {
   if (!secret) return false;
   return verifySessionToken(cookieValue, secret);
 }
+
+export function isSameOriginRequest(request: Request): boolean {
+  const origin = request.headers.get("origin");
+  if (!origin) return true;
+
+  const host =
+    request.headers.get("x-forwarded-host") || request.headers.get("host");
+  if (!host) return false;
+
+  try {
+    const parsedOrigin = new URL(origin);
+    return parsedOrigin.host === host;
+  } catch {
+    return false;
+  }
+}

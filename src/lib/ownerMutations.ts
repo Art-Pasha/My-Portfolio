@@ -8,8 +8,51 @@ const ALLOWED_IMAGE_MIMES: Record<string, string> = {
   "image/jpg": "jpg",
   "image/png": "png",
   "image/webp": "webp",
-  "image/svg+xml": "svg",
 };
+
+function matchesImageMagicBytes(buffer: Buffer, ext: string): boolean {
+  if (ext === "png") {
+    return (
+      buffer.length >= 8 &&
+      buffer[0] === 0x89 &&
+      buffer[1] === 0x50 &&
+      buffer[2] === 0x4e &&
+      buffer[3] === 0x47
+    );
+  }
+  if (ext === "jpg") {
+    return (
+      buffer.length >= 3 &&
+      buffer[0] === 0xff &&
+      buffer[1] === 0xd8 &&
+      buffer[2] === 0xff
+    );
+  }
+  if (ext === "webp") {
+    return (
+      buffer.length >= 12 &&
+      buffer.subarray(0, 4).toString("ascii") === "RIFF" &&
+      buffer.subarray(8, 12).toString("ascii") === "WEBP"
+    );
+  }
+  return false;
+}
+
+function assertSafeHttpsUrl(raw: string, label: string, hostFilter?: string): string {
+  let parsed: URL;
+  try {
+    parsed = new URL(raw);
+  } catch {
+    throw new Error(`${label} must be a valid https:// URL.`);
+  }
+  if (parsed.protocol !== "https:") {
+    throw new Error(`${label} must start with https://`);
+  }
+  if (hostFilter && parsed.hostname.toLowerCase() !== hostFilter) {
+    throw new Error(`${label} must point to https://${hostFilter}/`);
+  }
+  return parsed.toString();
+}
 
 export interface ParsedUploadedImage {
   mime: string;
@@ -60,7 +103,7 @@ export function parseUploadedImageDataUrl(
   const ext = ALLOWED_IMAGE_MIMES[mime];
   if (!ext) {
     throw new Error(
-      "Unsupported image format. Allowed: PNG, JPG, WEBP, SVG."
+      "Unsupported image format. Allowed raster images: PNG, JPG, WEBP."
     );
   }
 
@@ -70,6 +113,9 @@ export function parseUploadedImageDataUrl(
   }
   if (buffer.length > maxBytes) {
     throw new Error("Image file is too large (maximum 2 MB).");
+  }
+  if (!matchesImageMagicBytes(buffer, ext)) {
+    throw new Error("Image file content does not match its declared format.");
   }
 
   return { mime, ext, buffer };
@@ -109,12 +155,8 @@ export function applyCreateProject(
   if (!titleEn) throw new Error("Project title (EN) is required.");
   if (!roleEn) throw new Error("Project role is required.");
   if (!summaryEn) throw new Error("Project description is required.");
-  if (!liveUrl.startsWith("https://")) {
-    throw new Error("Live URL must start with https://");
-  }
-  if (!githubUrl.startsWith("https://github.com/")) {
-    throw new Error("GitHub URL must start with https://github.com/");
-  }
+  assertSafeHttpsUrl(liveUrl, "Live URL");
+  assertSafeHttpsUrl(githubUrl, "GitHub URL", "github.com");
 
   const validCategoryIds = new Set(
     current.projectCategories.map((c) => c.id).filter((id) => id !== "all")
@@ -205,15 +247,9 @@ export function applyUpdateContactsAndPhoto(
 
   if (!email.includes("@")) throw new Error("Valid email is required.");
   if (!phone) throw new Error("Phone number is required.");
-  if (!telegram.startsWith("https://")) {
-    throw new Error("Telegram URL must start with https://");
-  }
-  if (!linkedin.startsWith("https://")) {
-    throw new Error("LinkedIn URL must start with https://");
-  }
-  if (!github.startsWith("https://github.com/")) {
-    throw new Error("GitHub URL must start with https://github.com/");
-  }
+  assertSafeHttpsUrl(telegram, "Telegram URL");
+  assertSafeHttpsUrl(linkedin, "LinkedIn URL");
+  assertSafeHttpsUrl(github, "GitHub URL", "github.com");
 
   const next: PortfolioData = {
     ...current,

@@ -6,9 +6,11 @@ import {
   getAdminPassword,
   isOwnerAuthConfigured,
   isOwnerCookieValid,
+  isSameOriginRequest,
   OWNER_COOKIE_NAME,
   verifyOwnerPassword,
 } from "@/lib/ownerAuth";
+import { getClientIp, ownerLoginLimiter } from "@/lib/rateLimit";
 
 export async function GET() {
   const cookieStore = await cookies();
@@ -21,6 +23,10 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
+  if (!isSameOriginRequest(request)) {
+    return NextResponse.json({ error: "Forbidden origin." }, { status: 403 });
+  }
+
   if (!isOwnerAuthConfigured()) {
     return NextResponse.json(
       {
@@ -28,6 +34,20 @@ export async function POST(request: Request) {
           "ADMIN_PASSWORD is not configured in environment variables (.env.local / Vercel).",
       },
       { status: 503 }
+    );
+  }
+
+  const clientIp = getClientIp(request);
+  const rateCheck = ownerLoginLimiter.check(clientIp);
+  if (!rateCheck.allowed) {
+    return NextResponse.json(
+      {
+        error: `Too many failed attempts. Try again in ${rateCheck.retryAfterSeconds}s.`,
+      },
+      {
+        status: 429,
+        headers: { "Retry-After": String(rateCheck.retryAfterSeconds) },
+      }
     );
   }
 
@@ -43,9 +63,11 @@ export async function POST(request: Request) {
 
   const expected = getAdminPassword();
   if (!verifyOwnerPassword(password, expected)) {
+    ownerLoginLimiter.recordFailure(clientIp);
     return NextResponse.json({ error: "Invalid password." }, { status: 401 });
   }
 
+  ownerLoginLimiter.reset(clientIp);
   const token = createSessionToken(expected);
   const response = NextResponse.json({
     authenticated: true,
@@ -65,7 +87,11 @@ export async function POST(request: Request) {
   return response;
 }
 
-export async function DELETE() {
+export async function DELETE(request: Request) {
+  if (!isSameOriginRequest(request)) {
+    return NextResponse.json({ error: "Forbidden origin." }, { status: 403 });
+  }
+
   const response = NextResponse.json({ authenticated: false });
   response.cookies.set({
     name: OWNER_COOKIE_NAME,

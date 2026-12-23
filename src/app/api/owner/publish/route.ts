@@ -4,7 +4,11 @@ import {
   publishPortfolioUpdate,
   readLatestPortfolio,
 } from "@/lib/githubPublish";
-import { isOwnerCookieValid, OWNER_COOKIE_NAME } from "@/lib/ownerAuth";
+import {
+  isOwnerCookieValid,
+  isSameOriginRequest,
+  OWNER_COOKIE_NAME,
+} from "@/lib/ownerAuth";
 import {
   applyCreateProject,
   applyDeleteProject,
@@ -32,6 +36,10 @@ type PublishRequestBody =
     };
 
 export async function POST(request: Request) {
+  if (!isSameOriginRequest(request)) {
+    return NextResponse.json({ error: "Forbidden origin." }, { status: 403 });
+  }
+
   const cookieStore = await cookies();
   const token = cookieStore.get(OWNER_COOKIE_NAME)?.value;
   if (!isOwnerCookieValid(token)) {

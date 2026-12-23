@@ -54,8 +54,8 @@ async function fetchGitHubFile(
 
   if (res.status === 404) return null;
   if (!res.ok) {
-    const errText = await res.text();
-    throw new Error(`GitHub read failed (${res.status}): ${errText}`);
+    console.error("GitHub read failed:", res.status, await res.text());
+    throw new Error(`Could not read repository file (HTTP ${res.status}).`);
   }
 
   const json = (await res.json()) as { sha?: string; content?: string };
@@ -100,8 +100,8 @@ async function upsertGitHubFile(
   });
 
   if (!res.ok) {
-    const errText = await res.text();
-    throw new Error(`GitHub commit failed (${res.status}): ${errText}`);
+    console.error("GitHub commit failed:", res.status, await res.text());
+    throw new Error(`Could not commit update to GitHub (HTTP ${res.status}).`);
   }
 
   const json = (await res.json()) as { commit?: { html_url?: string } };

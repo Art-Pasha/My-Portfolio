@@ -22,7 +22,6 @@ export function Footer({ profile, isOwner = false, onOpenOwner }: FooterProps) {
           © {year} {pickText(profile.name, locale)}. {ui.footer.rights}
         </span>
         <div className="footer-right">
-          <span>{ui.footer.builtWith}</span>
           {onOpenOwner && (
             <button
               type="button"

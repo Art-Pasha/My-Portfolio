@@ -563,7 +563,7 @@ export function OwnerPanelModal({
                       <Upload size={16} aria-hidden="true" />
                       <input
                         type="file"
-                        accept="image/png,image/jpeg,image/webp,image/svg+xml"
+                        accept="image/png,image/jpeg,image/webp"
                         onChange={(e) => handleFileSelect(e, setPreviewDataUrl)}
                       />
                     </div>
