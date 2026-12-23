@@ -11,6 +11,36 @@
 
 ## Как обновлять сайт БЕЗ редактирования кода
 
+Есть два удобных способа — **прямо на сайте (в 1 клик)** или через файл **`content/portfolio.json`**.
+
+---
+
+### Способ 1 (Самый удобный): Режим владельца прямо на сайте
+
+Вы можете **создавать и удалять карточки проектов** (с загрузкой картинки-превью), а также **менять контакты и фото профиля** прямо в браузере на своём живом сайте — изменения автоматически коммитятся в `Art-Pasha/My-Portfolio`, и Vercel сам обновляет сайт для всех посетителей за ~40 секунд.
+
+#### Разовая настройка на Vercel (занимает 2 минуты, 0 \$):
+1. На GitHub откройте **Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token**:
+   - **Repository access:** выберите **Only select repositories** → `Art-Pasha/My-Portfolio`.
+   - **Permissions → Repository permissions → Contents:** выберите **Read and write**.
+   - Нажмите **Generate token** и скопируйте токен (`github_pat_...`).
+2. На Vercel откройте ваш проект → **Settings → Environment Variables** и добавьте 2 переменные (пример см. в `.env.example`):
+   - `ADMIN_PASSWORD` — придумайте ваш личный пароль для входа в Режим владельца.
+   - `GITHUB_TOKEN` — вставьте скопированный токен с GitHub.
+3. Нажмите **Redeploy** (один раз после добавления переменных).
+
+#### Как пользоваться:
+1. Пролистайте в самый низ сайта (Footer) и нажмите иконку замка **Owner / Власник**.
+2. Введите ваш `ADMIN_PASSWORD`.
+3. Сверху появится панель владельца:
+   - **+ Add Project / + Додати проєкт** — заполните название, роль, описание (`EN`/`UA`), категории, стек, ссылки `Live` / `GitHub`, выберите картинку-превью и нажмите **Publish**.
+   - **Contacts & Photo / Контакти і фото** — измените email, телефон, соцсети, локацию или загрузите новое фото профиля и нажмите **Save & Publish**.
+   - На карточках проектов появится кнопка **Delete / Видалити** (видна только вам).
+
+---
+
+### Способ 2: Редактирование файла `content/portfolio.json` напрямую
+
 Все данные сайта и PDF-резюме хранятся в одном файле — **`content/portfolio.json`**. После изменения и пуша в GitHub (`main`) Vercel автоматически обновит сайт за ~1 минуту.
 
 ### 1. Поменять контакты (email, телефон, Telegram, LinkedIn, GitHub)
@@ -74,5 +104,6 @@ npm.cmd run build      # финальная production-сборка для Verce
 
 ## Деплой на Vercel
 
-1. Запушьте репозиторий в `https://github.com/Art-Pasha/My-Portfolio.git`.
-2. На [vercel.com](https://vercel.com) выберите **Add New → Project**, подключите репозиторий `Art-Pasha/My-Portfolio` и нажмите **Deploy** (дополнительные переменные окружения и базы данных не нужны).
+1. Репозиторий уже привязан к `https://github.com/Art-Pasha/My-Portfolio.git`.
+2. На [vercel.com](https://vercel.com) выберите **Add New → Project**, подключите `Art-Pasha/My-Portfolio`.
+3. В разделе **Environment Variables** добавьте `ADMIN_PASSWORD` и `GITHUB_TOKEN` (если хотите создавать проекты и менять контакты/фото прямо на сайте) и нажмите **Deploy**.
