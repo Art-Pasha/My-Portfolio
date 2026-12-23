@@ -7,7 +7,7 @@
 [![Next.js](https://img.shields.io/badge/Next.js-15-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)](https://nextjs.org/)
 [![React](https://img.shields.io/badge/React-19-149ECA?style=for-the-badge&logo=react&logoColor=white)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.7-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![Vitest](https://img.shields.io/badge/Tests-24%20passing-4ADE80?style=for-the-badge&logo=vitest&logoColor=black)](#local-setup--testing)
+[![Vitest](https://img.shields.io/badge/Tests-26%20passing-4ADE80?style=for-the-badge&logo=vitest&logoColor=black)](#local-setup--testing)
 [![Vercel](https://img.shields.io/badge/Hosted%20on-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://vercel.com/)
 
 [About](#about-the-project) •
@@ -36,15 +36,18 @@ The site is designed for recruiters, engineering managers, and visitors to quick
   - Generates a clean, single-column, white-background ATS-friendly PDF resume directly from the live portfolio dataset (`content/portfolio.json`).
   - Supports both **English** and **Ukrainian** (with embedded `Noto Sans` Cyrillic fonts, selectable Unicode text, and clickable hyperlinks).
   - Dynamically imported only on click, keeping the initial page bundle lightweight (`116 kB` First Load JS).
-- **Interactive Project Showcase:**
-  - Category filtering (`All`, `Fullstack`, `Next.js`, `React`, `Team Projects`, `HTML / CSS / JS`).
-  - Visual preview cards, role breakdown, technology stack badges, and direct clickable links to **Live Demos** and **GitHub repositories**.
+- **Interactive Project Showcase & Case Studies:**
+  - Real high-resolution screenshots of all 7 live projects with category filtering (`All`, `Fullstack`, `Next.js`, `React`, `Team Projects`, `HTML / CSS / JS`).
+  - Expandable **Case Study modal** detailing the challenge, personal contribution, and key highlights alongside direct **Live Demo** and **GitHub** links.
 - **Bilingual Interface (`EN / UA`):**
   - Full interface, resume, project descriptions, and PDF output switch seamlessly between English and Ukrainian with `localStorage` persistence.
 - **Fluid Responsive Design (`320px` → Desktop):**
   - Mobile-first fluid layout using CSS `clamp()` and responsive grids with zero horizontal overflow from `320px` smartphones up to wide desktop monitors.
+- **Recruiter-Friendly Contacts, SEO & Analytics:**
+  - One-click **Copy** buttons for Email, Telegram, and Phone with instant confirmation.
+  - Dynamic **OpenGraph social card** (`opengraph-image.tsx`), `sitemap.xml`, `robots.txt`, and privacy-friendly **Vercel Web Analytics**.
 - **Zero-Database Content Architecture:**
-  - Powered by a single validated JSON data source (`content/portfolio.json`) with an authenticated Owner Mode for publishing new projects or updating contacts/photo via GitHub API and automatic Vercel redeployments.
+  - Powered by a single validated JSON data source (`content/portfolio.json`) with an authenticated 3-tab Owner Mode (Create/Edit/Delete projects, Edit Resume & Skills, Update Contacts & Photo) publishing via GitHub API and automatic Vercel redeployments.
 
 ---
 

@@ -3,6 +3,8 @@ import {
   applyCreateProject,
   applyDeleteProject,
   applyUpdateContactsAndPhoto,
+  applyUpdateProject,
+  applyUpdateResume,
   parseUploadedImageDataUrl,
   slugifyProjectId,
 } from "@/lib/ownerMutations";
@@ -107,5 +109,54 @@ describe("owner portfolio mutations and upload validation", () => {
     expect(() =>
       parseUploadedImageDataUrl(`data:image/png;base64,${tinyPngBase64}`, 10)
     ).toThrow(/too large/i);
+  });
+
+  it("updates an existing project card in place", () => {
+    const { data, project } = applyUpdateProject(
+      baseData,
+      {
+        projectId: "rental-car",
+        titleEn: "RentalCar Pro",
+        titleUa: "RentalCar Pro",
+        roleEn: "Lead Frontend Developer",
+        roleUa: "Frontend розробник",
+        summaryEn: "Updated car rental summary.",
+        summaryUa: "Оновлений опис оренди авто.",
+        categories: ["nextjs", "react"],
+        techStack: ["Next.js", "TypeScript", "TanStack Query"],
+        liveUrl: "https://rental-car-ap-pava.vercel.app",
+        githubUrl: "https://github.com/Art-Pasha/rental-car",
+        year: "2026",
+      },
+      "/images/projects/rental-car-v2.jpg"
+    );
+
+    expect(project.title.en).toBe("RentalCar Pro");
+    expect(project.previewImage).toBe("/images/projects/rental-car-v2.jpg");
+    expect(data.projects.find((p) => p.id === "rental-car")?.title.en).toBe(
+      "RentalCar Pro"
+    );
+  });
+
+  it("updates resume summary and technical/soft skills cleanly", () => {
+    const updated = applyUpdateResume(baseData, {
+      summaryEn: "Updated summary EN",
+      summaryUa: "Оновлений опис UA",
+      techSkills: ["TypeScript", "Next.js", "React 19"],
+      softSkillsEn: ["Teamwork", "Ownership"],
+      softSkillsUa: ["Командна робота", "Відповідальність"],
+    });
+
+    expect(updated.profile.summary.en).toBe("Updated summary EN");
+    expect(updated.profile.summary.ua).toBe("Оновлений опис UA");
+    expect(updated.resume.techSkills).toEqual([
+      "TypeScript",
+      "Next.js",
+      "React 19",
+    ]);
+    expect(updated.resume.softSkills.ua).toEqual([
+      "Командна робота",
+      "Відповідальність",
+    ]);
   });
 });

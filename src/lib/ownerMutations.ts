@@ -76,6 +76,18 @@ export interface CreateProjectInput {
   previewImagePath?: string;
 }
 
+export interface UpdateProjectInput extends CreateProjectInput {
+  projectId: string;
+}
+
+export interface UpdateResumeInput {
+  summaryEn: string;
+  summaryUa?: string;
+  techSkills: string[];
+  softSkillsEn: string[];
+  softSkillsUa?: string[];
+}
+
 export interface UpdateContactsInput {
   email: string;
   phone: string;
@@ -203,6 +215,128 @@ export function applyCreateProject(
   }
 
   return { data: next, project };
+}
+
+export function applyUpdateProject(
+  current: PortfolioData,
+  input: UpdateProjectInput,
+  newPreviewPath?: string
+): { data: PortfolioData; project: ProjectItem } {
+  const existing = current.projects.find((p) => p.id === input.projectId);
+  if (!existing) {
+    throw new Error("Project not found.");
+  }
+
+  const titleEn = input.titleEn.trim();
+  const titleUa = (input.titleUa?.trim() || titleEn).trim();
+  const roleEn = input.roleEn.trim();
+  const roleUa = (input.roleUa?.trim() || roleEn).trim();
+  const summaryEn = input.summaryEn.trim();
+  const summaryUa = (input.summaryUa?.trim() || summaryEn).trim();
+  const liveUrl = input.liveUrl.trim();
+  const githubUrl = input.githubUrl.trim();
+  const year = input.year?.trim() || existing.year;
+
+  if (!titleEn) throw new Error("Project title (EN) is required.");
+  if (!roleEn) throw new Error("Project role is required.");
+  if (!summaryEn) throw new Error("Project description is required.");
+  assertSafeHttpsUrl(liveUrl, "Live URL");
+  assertSafeHttpsUrl(githubUrl, "GitHub URL", "github.com");
+
+  const validCategoryIds = new Set(
+    current.projectCategories.map((c) => c.id).filter((id) => id !== "all")
+  );
+  const categories = Array.from(
+    new Set(input.categories.filter((c) => validCategoryIds.has(c)))
+  );
+  if (categories.length === 0) {
+    throw new Error("Select at least one valid project category.");
+  }
+
+  const techStack = Array.from(
+    new Set(input.techStack.map((t) => t.trim()).filter(Boolean))
+  );
+  if (techStack.length === 0) {
+    throw new Error("Provide at least one technology in tech stack.");
+  }
+
+  const updatedProject: ProjectItem = {
+    ...existing,
+    title: { en: titleEn, ua: titleUa },
+    role: { en: roleEn, ua: roleUa },
+    summary: { en: summaryEn, ua: summaryUa },
+    categories,
+    techStack,
+    liveUrl,
+    githubUrl,
+    previewImage: newPreviewPath ?? existing.previewImage,
+    year,
+  };
+
+  const next: PortfolioData = {
+    ...current,
+    projects: current.projects.map((p) =>
+      p.id === existing.id ? updatedProject : p
+    ),
+  };
+
+  const errors = validatePortfolioData(next);
+  if (errors.length > 0) {
+    throw new Error(errors.join(" "));
+  }
+
+  return { data: next, project: updatedProject };
+}
+
+export function applyUpdateResume(
+  current: PortfolioData,
+  input: UpdateResumeInput
+): PortfolioData {
+  const summaryEn = input.summaryEn.trim();
+  const summaryUa = (input.summaryUa?.trim() || summaryEn).trim();
+  if (!summaryEn) throw new Error("Summary (EN) is required.");
+
+  const techSkills = Array.from(
+    new Set(input.techSkills.map((s) => s.trim()).filter(Boolean))
+  );
+  if (techSkills.length === 0) {
+    throw new Error("Provide at least one technical skill.");
+  }
+
+  const softSkillsEn = Array.from(
+    new Set(input.softSkillsEn.map((s) => s.trim()).filter(Boolean))
+  );
+  if (softSkillsEn.length === 0) {
+    throw new Error("Provide at least one soft skill.");
+  }
+  const softSkillsUaRaw = Array.from(
+    new Set((input.softSkillsUa ?? []).map((s) => s.trim()).filter(Boolean))
+  );
+  const softSkillsUa =
+    softSkillsUaRaw.length > 0 ? softSkillsUaRaw : softSkillsEn;
+
+  const next: PortfolioData = {
+    ...current,
+    profile: {
+      ...current.profile,
+      summary: { en: summaryEn, ua: summaryUa },
+    },
+    resume: {
+      ...current.resume,
+      techSkills,
+      softSkills: {
+        en: softSkillsEn,
+        ua: softSkillsUa,
+      },
+    },
+  };
+
+  const errors = validatePortfolioData(next);
+  if (errors.length > 0) {
+    throw new Error(errors.join(" "));
+  }
+
+  return next;
 }
 
 export function applyDeleteProject(

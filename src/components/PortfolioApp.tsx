@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { LogOut, Plus, Settings2 } from "lucide-react";
+import { FileText, LogOut, Plus, Settings2 } from "lucide-react";
 import { AboutSection } from "@/components/AboutSection";
 import { ContactsSection } from "@/components/ContactsSection";
 import { DownloadPdfButton } from "@/components/DownloadPdfButton";
@@ -14,7 +14,7 @@ import {
 } from "@/components/OwnerPanelModal";
 import { ProjectsSection } from "@/components/ProjectsSection";
 import { ResumeSection } from "@/components/ResumeSection";
-import type { PortfolioData } from "@/types/portfolio";
+import type { PortfolioData, ProjectItem } from "@/types/portfolio";
 
 interface PortfolioAppProps {
   data: PortfolioData;
@@ -27,6 +27,9 @@ function PortfolioShell({ initialData }: { initialData: PortfolioData }) {
   const [configured, setConfigured] = useState(true);
   const [modalOpen, setModalOpen] = useState(false);
   const [modalTab, setModalTab] = useState<OwnerModalTab>("project");
+  const [editingProject, setEditingProject] = useState<ProjectItem | null>(
+    null
+  );
   const [deletingProjectId, setDeletingProjectId] = useState<string | null>(
     null
   );
@@ -51,7 +54,8 @@ function PortfolioShell({ initialData }: { initialData: PortfolioData }) {
     };
   }, []);
 
-  function openModal(tab: OwnerModalTab) {
+  function openModal(tab: OwnerModalTab, projectToEdit: ProjectItem | null = null) {
+    setEditingProject(projectToEdit);
     setModalTab(tab);
     setModalOpen(true);
   }
@@ -60,6 +64,7 @@ function PortfolioShell({ initialData }: { initialData: PortfolioData }) {
     await fetch("/api/owner/session", { method: "DELETE" });
     setAuthenticated(false);
     setModalOpen(false);
+    setEditingProject(null);
     setOwnerBanner(null);
   }
 
@@ -107,7 +112,7 @@ function PortfolioShell({ initialData }: { initialData: PortfolioData }) {
               <button
                 type="button"
                 className="btn btn-primary owner-bar-btn"
-                onClick={() => openModal("project")}
+                onClick={() => openModal("project", null)}
               >
                 <Plus size={14} aria-hidden="true" />
                 {ui.owner.addProjectBtn}
@@ -115,7 +120,15 @@ function PortfolioShell({ initialData }: { initialData: PortfolioData }) {
               <button
                 type="button"
                 className="btn btn-secondary owner-bar-btn"
-                onClick={() => openModal("contacts")}
+                onClick={() => openModal("resume", null)}
+              >
+                <FileText size={14} aria-hidden="true" />
+                {ui.owner.editResumeBtn}
+              </button>
+              <button
+                type="button"
+                className="btn btn-secondary owner-bar-btn"
+                onClick={() => openModal("contacts", null)}
               >
                 <Settings2 size={14} aria-hidden="true" />
                 {ui.owner.editProfileBtn}
@@ -153,7 +166,8 @@ function PortfolioShell({ initialData }: { initialData: PortfolioData }) {
           projects={portfolio.projects}
           isOwner={authenticated}
           deletingProjectId={deletingProjectId}
-          onOpenAddProject={() => openModal("project")}
+          onOpenAddProject={() => openModal("project", null)}
+          onEditProject={(project) => openModal("project", project)}
           onDeleteProject={handleDeleteProject}
         />
         <ContactsSection contacts={portfolio.contacts} />
@@ -161,16 +175,20 @@ function PortfolioShell({ initialData }: { initialData: PortfolioData }) {
       <Footer
         profile={portfolio.profile}
         isOwner={authenticated}
-        onOpenOwner={() => openModal("project")}
+        onOpenOwner={() => openModal("project", null)}
       />
 
       <OwnerPanelModal
         open={modalOpen}
         initialTab={modalTab}
+        editingProject={editingProject}
         authenticated={authenticated}
         configured={configured}
         portfolio={portfolio}
-        onClose={() => setModalOpen(false)}
+        onClose={() => {
+          setModalOpen(false);
+          setEditingProject(null);
+        }}
         onAuthenticated={() => setAuthenticated(true)}
         onPortfolioUpdated={(next) => setPortfolio(next)}
       />

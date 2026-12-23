@@ -13,10 +13,14 @@ import {
   applyCreateProject,
   applyDeleteProject,
   applyUpdateContactsAndPhoto,
+  applyUpdateProject,
+  applyUpdateResume,
   parseUploadedImageDataUrl,
   slugifyProjectId,
   type CreateProjectInput,
   type UpdateContactsInput,
+  type UpdateProjectInput,
+  type UpdateResumeInput,
 } from "@/lib/ownerMutations";
 
 type PublishRequestBody =
@@ -26,8 +30,17 @@ type PublishRequestBody =
       previewImageDataUrl?: string;
     }
   | {
+      action: "update_project";
+      payload: UpdateProjectInput;
+      previewImageDataUrl?: string;
+    }
+  | {
       action: "delete_project";
       projectId: string;
+    }
+  | {
+      action: "update_resume";
+      payload: UpdateResumeInput;
     }
   | {
       action: "update_contacts_and_photo";
@@ -107,6 +120,71 @@ export async function POST(request: Request) {
         mode: published.mode,
         commitUrl: published.commitUrl,
         portfolio: clientPortfolio,
+      });
+    }
+
+    if (body.action === "update_project") {
+      let newPreviewPublicPath: string | undefined;
+      let extraImage:
+        | { repoPath: string; buffer: Buffer; commitMessage: string }
+        | undefined;
+
+      if (body.previewImageDataUrl) {
+        const parsed = parseUploadedImageDataUrl(body.previewImageDataUrl);
+        const fileName = `${body.payload.projectId}-${Date.now()}.${parsed.ext}`;
+        newPreviewPublicPath = `/images/projects/${fileName}`;
+        extraImage = {
+          repoPath: `public/images/projects/${fileName}`,
+          buffer: parsed.buffer,
+          commitMessage: `assets(owner): update preview image for ${body.payload.projectId}`,
+        };
+      }
+
+      const { data: nextPortfolio, project } = applyUpdateProject(
+        current,
+        body.payload,
+        newPreviewPublicPath
+      );
+
+      const published = await publishPortfolioUpdate({
+        nextPortfolio,
+        portfolioSha: sha,
+        commitMessage: `feat(owner): update project ${project.title.en}`,
+        extraImage,
+      });
+
+      const clientPortfolio = body.previewImageDataUrl
+        ? {
+            ...nextPortfolio,
+            projects: nextPortfolio.projects.map((p) =>
+              p.id === project.id
+                ? { ...p, previewImage: body.previewImageDataUrl! }
+                : p
+            ),
+          }
+        : nextPortfolio;
+
+      return NextResponse.json({
+        ok: true,
+        mode: published.mode,
+        commitUrl: published.commitUrl,
+        portfolio: clientPortfolio,
+      });
+    }
+
+    if (body.action === "update_resume") {
+      const nextPortfolio = applyUpdateResume(current, body.payload);
+      const published = await publishPortfolioUpdate({
+        nextPortfolio,
+        portfolioSha: sha,
+        commitMessage: "chore(owner): update resume summary and skills",
+      });
+
+      return NextResponse.json({
+        ok: true,
+        mode: published.mode,
+        commitUrl: published.commitUrl,
+        portfolio: nextPortfolio,
       });
     }
 

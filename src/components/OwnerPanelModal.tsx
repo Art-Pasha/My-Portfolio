@@ -1,16 +1,26 @@
 "use client";
 
 import { useEffect, useState, type ChangeEvent, type FormEvent } from "react";
-import { CheckCircle2, Lock, Plus, Save, Upload, X } from "lucide-react";
+import {
+  CheckCircle2,
+  FileText,
+  Lock,
+  Pencil,
+  Plus,
+  Save,
+  Upload,
+  X,
+} from "lucide-react";
 import { useLanguage } from "@/components/LanguageProvider";
 import { pickText } from "@/lib/portfolio";
-import type { PortfolioData } from "@/types/portfolio";
+import type { PortfolioData, ProjectItem } from "@/types/portfolio";
 
-export type OwnerModalTab = "project" | "contacts";
+export type OwnerModalTab = "project" | "resume" | "contacts";
 
 interface OwnerPanelModalProps {
   open: boolean;
   initialTab: OwnerModalTab;
+  editingProject: ProjectItem | null;
   authenticated: boolean;
   configured: boolean;
   portfolio: PortfolioData;
@@ -33,9 +43,17 @@ function readFileAsDataUrl(file: File): Promise<string> {
   });
 }
 
+function splitCommaList(value: string): string[] {
+  return value
+    .split(",")
+    .map((item) => item.trim())
+    .filter(Boolean);
+}
+
 export function OwnerPanelModal({
   open,
   initialTab,
+  editingProject,
   authenticated,
   configured,
   portfolio,
@@ -58,7 +76,7 @@ export function OwnerPanelModal({
     commitUrl?: string;
   } | null>(null);
 
-  // Project form state
+  // Project form state (Create OR Edit)
   const [titleEn, setTitleEn] = useState("");
   const [titleUa, setTitleUa] = useState("");
   const [roleEn, setRoleEn] = useState("Frontend Developer");
@@ -77,6 +95,23 @@ export function OwnerPanelModal({
   const [year, setYear] = useState(String(new Date().getFullYear()));
   const [previewDataUrl, setPreviewDataUrl] = useState<string | null>(null);
 
+  // Resume form state
+  const [profileSummaryEn, setProfileSummaryEn] = useState(
+    portfolio.profile.summary.en
+  );
+  const [profileSummaryUa, setProfileSummaryUa] = useState(
+    portfolio.profile.summary.ua
+  );
+  const [techSkillsText, setTechSkillsText] = useState(
+    portfolio.resume.techSkills.join(", ")
+  );
+  const [softSkillsEnText, setSoftSkillsEnText] = useState(
+    portfolio.resume.softSkills.en.join(", ")
+  );
+  const [softSkillsUaText, setSoftSkillsUaText] = useState(
+    portfolio.resume.softSkills.ua.join(", ")
+  );
+
   // Contacts & photo form state
   const [email, setEmail] = useState(portfolio.contacts.email);
   const [phone, setPhone] = useState(portfolio.contacts.phone);
@@ -94,10 +129,46 @@ export function OwnerPanelModal({
   const [avatarDataUrl, setAvatarDataUrl] = useState<string | null>(null);
 
   useEffect(() => {
+    if (!open) return;
     setTab(initialTab);
-  }, [initialTab, open]);
+    setError(null);
+    setSuccess(null);
+
+    if (editingProject) {
+      setTitleEn(editingProject.title.en);
+      setTitleUa(editingProject.title.ua);
+      setRoleEn(editingProject.role.en);
+      setRoleUa(editingProject.role.ua);
+      setSummaryEn(editingProject.summary.en);
+      setSummaryUa(editingProject.summary.ua);
+      setSelectedCategories(editingProject.categories);
+      setTechStackText(editingProject.techStack.join(", "));
+      setLiveUrl(editingProject.liveUrl);
+      setGithubUrl(editingProject.githubUrl);
+      setYear(editingProject.year);
+      setPreviewDataUrl(null);
+    } else {
+      setTitleEn("");
+      setTitleUa("");
+      setRoleEn("Frontend Developer");
+      setRoleUa("Frontend розробник");
+      setSummaryEn("");
+      setSummaryUa("");
+      setSelectedCategories(["nextjs", "react"]);
+      setTechStackText("Next.js, React 19, TypeScript");
+      setLiveUrl("https://");
+      setGithubUrl("https://github.com/Art-Pasha/");
+      setYear(String(new Date().getFullYear()));
+      setPreviewDataUrl(null);
+    }
+  }, [initialTab, editingProject, open]);
 
   useEffect(() => {
+    setProfileSummaryEn(portfolio.profile.summary.en);
+    setProfileSummaryUa(portfolio.profile.summary.ua);
+    setTechSkillsText(portfolio.resume.techSkills.join(", "));
+    setSoftSkillsEnText(portfolio.resume.softSkills.en.join(", "));
+    setSoftSkillsUaText(portfolio.resume.softSkills.ua.join(", "));
     setEmail(portfolio.contacts.email);
     setPhone(portfolio.contacts.phone);
     setTelegram(portfolio.contacts.telegram);
@@ -180,37 +251,115 @@ export function OwnerPanelModal({
     }
   }
 
-  async function handleCreateProject(e: FormEvent) {
+  async function handleSubmitProject(e: FormEvent) {
     e.preventDefault();
     setSubmitting(true);
     setError(null);
     setSuccess(null);
 
     try {
-      const techStack = techStackText
-        .split(",")
-        .map((s) => s.trim())
-        .filter(Boolean);
+      const techStack = splitCommaList(techStackText);
+      const isEdit = Boolean(editingProject);
 
       const res = await fetch("/api/owner/publish", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(
+          isEdit && editingProject
+            ? {
+                action: "update_project",
+                payload: {
+                  projectId: editingProject.id,
+                  titleEn,
+                  titleUa,
+                  roleEn,
+                  roleUa,
+                  summaryEn,
+                  summaryUa,
+                  categories: selectedCategories,
+                  techStack,
+                  liveUrl,
+                  githubUrl,
+                  year,
+                },
+                previewImageDataUrl: previewDataUrl ?? undefined,
+              }
+            : {
+                action: "create_project",
+                payload: {
+                  titleEn,
+                  titleUa,
+                  roleEn,
+                  roleUa,
+                  summaryEn,
+                  summaryUa,
+                  categories: selectedCategories,
+                  techStack,
+                  liveUrl,
+                  githubUrl,
+                  year,
+                },
+                previewImageDataUrl: previewDataUrl ?? undefined,
+              }
+        ),
+      });
+
+      const data = (await res.json()) as {
+        ok?: boolean;
+        mode?: "github" | "local";
+        commitUrl?: string;
+        portfolio?: PortfolioData;
+        error?: string;
+      };
+
+      if (!res.ok || !data.ok || !data.portfolio) {
+        setError(data.error || "Could not save project.");
+        return;
+      }
+
+      onPortfolioUpdated(data.portfolio);
+      if (!isEdit) {
+        setTitleEn("");
+        setTitleUa("");
+        setSummaryEn("");
+        setSummaryUa("");
+        setLiveUrl("https://");
+        setGithubUrl("https://github.com/Art-Pasha/");
+      }
+      setPreviewDataUrl(null);
+      setSuccess({
+        message:
+          data.mode === "github"
+            ? ui.owner.publishedGitHub
+            : ui.owner.publishedLocal,
+        commitUrl: data.commitUrl,
+      });
+    } catch {
+      setError("Network error while publishing project.");
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  async function handleUpdateResume(e: FormEvent) {
+    e.preventDefault();
+    setSubmitting(true);
+    setError(null);
+    setSuccess(null);
+
+    try {
+      const res = await fetch("/api/owner/publish", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          action: "create_project",
+          action: "update_resume",
           payload: {
-            titleEn,
-            titleUa,
-            roleEn,
-            roleUa,
-            summaryEn,
-            summaryUa,
-            categories: selectedCategories,
-            techStack,
-            liveUrl,
-            githubUrl,
-            year,
+            summaryEn: profileSummaryEn,
+            summaryUa: profileSummaryUa,
+            techSkills: splitCommaList(techSkillsText),
+            softSkillsEn: splitCommaList(softSkillsEnText),
+            softSkillsUa: splitCommaList(softSkillsUaText),
           },
-          previewImageDataUrl: previewDataUrl ?? undefined,
         }),
       });
 
@@ -223,18 +372,11 @@ export function OwnerPanelModal({
       };
 
       if (!res.ok || !data.ok || !data.portfolio) {
-        setError(data.error || "Could not create project.");
+        setError(data.error || "Could not save resume.");
         return;
       }
 
       onPortfolioUpdated(data.portfolio);
-      setTitleEn("");
-      setTitleUa("");
-      setSummaryEn("");
-      setSummaryUa("");
-      setLiveUrl("https://");
-      setGithubUrl("https://github.com/Art-Pasha/");
-      setPreviewDataUrl(null);
       setSuccess({
         message:
           data.mode === "github"
@@ -243,7 +385,7 @@ export function OwnerPanelModal({
         commitUrl: data.commitUrl,
       });
     } catch {
-      setError("Network error while publishing project.");
+      setError("Network error while saving resume.");
     } finally {
       setSubmitting(false);
     }
@@ -304,6 +446,8 @@ export function OwnerPanelModal({
       setSubmitting(false);
     }
   }
+
+  const activePreviewSrc = previewDataUrl ?? editingProject?.previewImage ?? null;
 
   return (
     <div
@@ -369,7 +513,7 @@ export function OwnerPanelModal({
             </form>
           ) : (
             <>
-              <div className="owner-tabs" role="tablist">
+              <div className="owner-tabs owner-tabs-3" role="tablist">
                 <button
                   type="button"
                   role="tab"
@@ -381,8 +525,28 @@ export function OwnerPanelModal({
                     setSuccess(null);
                   }}
                 >
-                  <Plus size={15} aria-hidden="true" />
-                  {ui.owner.tabNewProject}
+                  {editingProject ? (
+                    <Pencil size={14} aria-hidden="true" />
+                  ) : (
+                    <Plus size={14} aria-hidden="true" />
+                  )}
+                  {editingProject
+                    ? ui.owner.tabEditProject
+                    : ui.owner.tabNewProject}
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={tab === "resume"}
+                  className="owner-tab"
+                  onClick={() => {
+                    setTab("resume");
+                    setError(null);
+                    setSuccess(null);
+                  }}
+                >
+                  <FileText size={14} aria-hidden="true" />
+                  {ui.owner.tabResume}
                 </button>
                 <button
                   type="button"
@@ -395,7 +559,7 @@ export function OwnerPanelModal({
                     setSuccess(null);
                   }}
                 >
-                  <Save size={15} aria-hidden="true" />
+                  <Save size={14} aria-hidden="true" />
                   {ui.owner.tabContactsPhoto}
                 </button>
               </div>
@@ -427,8 +591,8 @@ export function OwnerPanelModal({
                 </div>
               )}
 
-              {tab === "project" ? (
-                <form className="owner-form" onSubmit={handleCreateProject}>
+              {tab === "project" && (
+                <form className="owner-form" onSubmit={handleSubmitProject}>
                   <div className="owner-row-2">
                     <label className="owner-field">
                       <span>{ui.owner.fieldTitleEn}</span>
@@ -570,10 +734,10 @@ export function OwnerPanelModal({
                     <small className="owner-hint">{ui.owner.uploadHint}</small>
                   </label>
 
-                  {previewDataUrl && (
+                  {activePreviewSrc && (
                     <div className="owner-preview-box">
                       <img
-                        src={previewDataUrl}
+                        src={activePreviewSrc}
                         alt="Project preview"
                         className="owner-preview-img"
                       />
@@ -585,13 +749,87 @@ export function OwnerPanelModal({
                     className="btn btn-primary"
                     disabled={submitting}
                   >
-                    <Plus size={16} aria-hidden="true" />
+                    {editingProject ? (
+                      <Save size={16} aria-hidden="true" />
+                    ) : (
+                      <Plus size={16} aria-hidden="true" />
+                    )}
                     {submitting
                       ? ui.owner.publishing
-                      : ui.owner.publishProjectBtn}
+                      : editingProject
+                        ? ui.owner.saveProjectBtn
+                        : ui.owner.publishProjectBtn}
                   </button>
                 </form>
-              ) : (
+              )}
+
+              {tab === "resume" && (
+                <form className="owner-form" onSubmit={handleUpdateResume}>
+                  <label className="owner-field">
+                    <span>{ui.owner.fieldProfileSummaryEn}</span>
+                    <textarea
+                      className="owner-textarea"
+                      rows={4}
+                      value={profileSummaryEn}
+                      onChange={(e) => setProfileSummaryEn(e.target.value)}
+                      required
+                    />
+                  </label>
+
+                  <label className="owner-field">
+                    <span>{ui.owner.fieldProfileSummaryUa}</span>
+                    <textarea
+                      className="owner-textarea"
+                      rows={4}
+                      value={profileSummaryUa}
+                      onChange={(e) => setProfileSummaryUa(e.target.value)}
+                    />
+                  </label>
+
+                  <label className="owner-field">
+                    <span>{ui.owner.fieldTechSkills}</span>
+                    <textarea
+                      className="owner-textarea"
+                      rows={3}
+                      value={techSkillsText}
+                      onChange={(e) => setTechSkillsText(e.target.value)}
+                      required
+                    />
+                  </label>
+
+                  <label className="owner-field">
+                    <span>{ui.owner.fieldSoftSkillsEn}</span>
+                    <input
+                      type="text"
+                      className="owner-input"
+                      value={softSkillsEnText}
+                      onChange={(e) => setSoftSkillsEnText(e.target.value)}
+                      required
+                    />
+                  </label>
+
+                  <label className="owner-field">
+                    <span>{ui.owner.fieldSoftSkillsUa}</span>
+                    <input
+                      type="text"
+                      className="owner-input"
+                      value={softSkillsUaText}
+                      onChange={(e) => setSoftSkillsUaText(e.target.value)}
+                    />
+                  </label>
+
+                  <button
+                    type="submit"
+                    className="btn btn-primary"
+                    disabled={submitting}
+                  >
+                    <Save size={16} aria-hidden="true" />
+                    {submitting ? ui.owner.publishing : ui.owner.saveResumeBtn}
+                  </button>
+                </form>
+              )}
+
+              {tab === "contacts" && (
                 <form className="owner-form" onSubmit={handleUpdateContacts}>
                   <div className="owner-avatar-preview-row">
                     <img
