@@ -57,6 +57,8 @@
   - Розширено Режим власника: 3 вкладки (`Новий/Редагувати проєкт`, `Резюме та навички`, `Контакти і фото`), кнопки `Редагувати` на картках проєктів + серверні дії `update_project` та `update_resume` з тестами.
   - Додано модалку `ProjectDetailModal.tsx` (Case Study) і кнопки копіювання Email / Telegram / телефону в 1 клік у `ContactsSection.tsx`.
   - Додано динамічну OpenGraph-картку (`src/app/opengraph-image.tsx`), `sitemap.ts`, `robots.ts` та `@vercel/analytics/next`.
+- **[Правка контенту] Синхронізація навичок та рівня англійської**
+  - Оновлено рівень англійської на `Intermediate (B1)` (`EN` та `UA`) і додано `React Hook Form` до `Tech Skills` у `content/portfolio.json` та `SPEC.md`.
 
 ## Принятые решения по ходу
 1. **Хранение данных без кода:** все контакты, резюме, проекты и путь к фото вынесены в `content/portfolio.json` — редактирование не требует правки `.tsx`.

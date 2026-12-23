@@ -65,6 +65,7 @@
       "Next.js (App Router, SSR)",
       "TanStack Query",
       "Zustand (persist middleware)",
+      "React Hook Form",
       "Formik / Yup",
       "REST API",
       "Node.js",
@@ -151,8 +152,8 @@
           "ua": "Англійська"
         },
         "level": {
-          "en": "Elementary",
-          "ua": "Elementary (A2)"
+          "en": "Intermediate (B1)",
+          "ua": "Intermediate (B1)"
         }
       }
     ]

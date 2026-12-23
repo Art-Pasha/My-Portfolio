@@ -23,10 +23,10 @@
 
 ### F3. Раздел «Резюме» (Resume)
 - Структурированное отображение информации из резюме:
-  - **Tech Skills** (HTML5/CSS3, JavaScript/TypeScript, React 19, Next.js App Router/SSR, TanStack Query, Zustand, Formik/Yup, REST API, Git/GitHub, Node.js, Vercel, Responsive/Adaptive design).
+  - **Tech Skills** (HTML5/CSS3, JavaScript/TypeScript, React 19, Next.js App Router/SSR, TanStack Query, Zustand, React Hook Form, Formik/Yup, REST API, Node.js, Prisma/Supabase, Vitest, Git/GitHub, Vercel, Responsive/Adaptive design).
   - **Soft Skills** (Attention to detail, Fast learner, Problem-solving, Teamwork, Good communication).
   - **Образование** (IT School GoIT — Fullstack Developer; ТДАТУ им. Д. Моторного — Бакалавр).
-  - **Языки** (Ukrainian — Native, Russian — Native, English — Elementary).
+  - **Языки** (Ukrainian — Native, Russian — Native, English — Intermediate (B1)).
 - Кнопка **«Скачать резюме в PDF»** прямо в разделе (и продублирована в шапке/Hero).
 
 ### F4. Скачивание PDF-резюме (`@react-pdf/renderer`)
