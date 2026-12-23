@@ -232,6 +232,28 @@
       "year": "2026"
     },
     {
+      "id": "travel-ukraine",
+      "title": {
+        "en": "Travel Ukraine",
+        "ua": "Travel Ukraine"
+      },
+      "role": {
+        "en": "Frontend Developer (Team Final Project)",
+        "ua": "Frontend розробник (Фінальний командний проєкт)"
+      },
+      "summary": {
+        "en": "Final team project built with Next.js, React 19, and TypeScript. Developed the responsive Footer component and the user profile editing module — updating avatar image, name, email, and password.",
+        "ua": "Фінальний командний проєкт на Next.js, React 19 та TypeScript. Реалізував адаптивний футер і функціонал редагування даних профілю: зміну фото (аватара), імені, електронної пошти та пароля."
+      },
+      "categories": ["nextjs", "react", "team"],
+      "techStack": ["Next.js", "React 19", "TypeScript", "CSS", "REST API"],
+      "liveUrl": "https://travel-ukraine-final-project-fronte.vercel.app/",
+      "githubUrl": "https://github.com/Diliri/travel-ukraine-final-project-frontend",
+      "previewImage": "/images/projects/travel-ukraine.svg",
+      "featured": true,
+      "year": "2026"
+    },
+    {
       "id": "rental-car",
       "title": {
         "en": "RentalCar",

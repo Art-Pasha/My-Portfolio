@@ -24,10 +24,11 @@ describe("portfolio data integrity (content/portfolio.json)", () => {
     expect(formatPhoneHref(data.contacts.phone)).toBe("tel:+380983153386");
   });
 
-  it("includes all 6 agreed starter projects including CredHub", () => {
+  it("includes all 7 agreed starter projects including CredHub and Travel Ukraine", () => {
     const ids = data.projects.map((p) => p.id);
     expect(ids).toEqual([
       "credhub",
+      "travel-ukraine",
       "rental-car",
       "notehub",
       "movie-search",
@@ -57,7 +58,7 @@ describe("project category filtering and localization", () => {
   const data = getPortfolioData();
 
   it("returns all projects for 'all' category", () => {
-    expect(filterProjectsByCategory(data.projects, "all")).toHaveLength(6);
+    expect(filterProjectsByCategory(data.projects, "all")).toHaveLength(7);
   });
 
   it("filters fullstack and team projects accurately", () => {
@@ -66,7 +67,11 @@ describe("project category filtering and localization", () => {
     expect(fullstack.map((p) => p.id)).toContain("notehub");
 
     const team = filterProjectsByCategory(data.projects, "team");
-    expect(team.map((p) => p.id)).toEqual(["paws-hut", "mixture-of-enthusiasm"]);
+    expect(team.map((p) => p.id)).toEqual([
+      "travel-ukraine",
+      "paws-hut",
+      "mixture-of-enthusiasm",
+    ]);
   });
 
   it("returns localized strings for EN and UA", () => {

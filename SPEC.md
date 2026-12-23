@@ -45,11 +45,12 @@
 - **Фильтрация по категориям** (например: `All`, `Fullstack`, `Next.js`, `React`, `Team Projects`, `HTML/CSS/JS`) с мгновенным обновлением списка проектов.
 - Стартовый набор проектов (собран из резюме и GitHub `Art-Pasha`):
   1. **CredHub** — Next.js 15, React 19, TypeScript, Prisma 6, Supabase (PostgreSQL + Storage), Tailwind CSS, Vitest (`https://credhub-psi.vercel.app` | `https://github.com/Art-Pasha/CredHub`)
-  2. **RentalCar** — Next.js, React 19, TypeScript, TanStack Query (`https://rental-car-ap-pava.vercel.app` | `https://github.com/Art-Pasha/rental-car`)
-  3. **NoteHub** — Next.js App Router, SSR, Auth, Zustand, TypeScript (`https://09-auth-psi-one.vercel.app` | `https://github.com/Art-Pasha/09-auth`)
-  4. **Movie Search App** — React, TypeScript, TanStack Query, react-paginate (`https://04-react-query-ap-pava.vercel.app` | `https://github.com/Art-Pasha/04-react-query`)
-  5. **Paws' Hut / Хатинка Лапок** *(командный)* — HTML5, CSS3, JavaScript, SweetAlert2 (`https://diliri.github.io/js-project-dream-team-6/` | `https://github.com/Diliri/js-project-dream-team-6`)
-  6. **Mixture of Enthusiasm** *(командный)* — HTML5, CSS3, JavaScript, Vite (`https://art-pasha.github.io/Mixture-of-Enthusiasm-clone/` | `https://github.com/Art-Pasha/Mixture-of-Enthusiasm-clone`)
+  2. **Travel Ukraine** *(финальный командный)* — Next.js, React 19, TypeScript, CSS, REST API; вклад: адаптивный футер и изменение данных профиля (фото, имя, почта, пароль) (`https://travel-ukraine-final-project-fronte.vercel.app/` | `https://github.com/Diliri/travel-ukraine-final-project-frontend`)
+  3. **RentalCar** — Next.js, React 19, TypeScript, TanStack Query (`https://rental-car-ap-pava.vercel.app` | `https://github.com/Art-Pasha/rental-car`)
+  4. **NoteHub** — Next.js App Router, SSR, Auth, Zustand, TypeScript (`https://09-auth-psi-one.vercel.app` | `https://github.com/Art-Pasha/09-auth`)
+  5. **Movie Search App** — React, TypeScript, TanStack Query, react-paginate (`https://04-react-query-ap-pava.vercel.app` | `https://github.com/Art-Pasha/04-react-query`)
+  6. **Paws' Hut / Хатинка Лапок** *(командный)* — HTML5, CSS3, JavaScript, SweetAlert2 (`https://diliri.github.io/js-project-dream-team-6/` | `https://github.com/Diliri/js-project-dream-team-6`)
+  7. **Mixture of Enthusiasm** *(командный)* — HTML5, CSS3, JavaScript, Vite (`https://art-pasha.github.io/Mixture-of-Enthusiasm-clone/` | `https://github.com/Art-Pasha/Mixture-of-Enthusiasm-clone`)
 
 ### F6. Раздел «Контакты» (Contacts)
 - Все контакты кликабельные и открываются корректно:
@@ -97,6 +98,6 @@
 | **F2. «Обо мне» и фото** | 1. Отображается загруженное фото профиля, имя, должность, Summary и локация.<br>2. Подмена файла `public/images/avatar.jpg` или изменение пути в `content/portfolio.json` обновляет фото на сайте без правки `.tsx` кода. |
 | **F3. «Резюме»** | 1. На сайте отображаются все блоки: Tech Skills, Soft Skills, образование, языки.<br>2. Все данные подтягиваются из `content/portfolio.json` и корректно переводятся при смене языка `EN`/`UA`. |
 | **F4. PDF-резюме (`@react-pdf/renderer`)** | 1. Клик по кнопке запускает мгновенное скачивание `.pdf` файла на устройство (без окна печати).<br>2. Открытый PDF содержит фото профиля, актуальные контакты, навыки, проекты со ссылками и образование.<br>3. При выбранном `UA` кириллица и украинские буквы (`і, ї, є, ґ`) отображаются корректно (без «квадратиков» и кракозябр).<br>4. Изменение любого поля в `content/portfolio.json` (например, email или нового проекта) автоматически отражается в новом скачанном PDF. |
-| **F5. «Проекты» и фильтрация** | 1. Все 6 стартовых проектов (включая CredHub) отображаются с картинками-превью, стеком и описанием.<br>2. Каждая карточка имеет рабочие кликабельные ссылки **Live** и **GitHub** (открываются в новой вкладке с `rel="noopener noreferrer"`).<br>3. Кнопки категорий корректно фильтруют список проектов; выбор `All` / `Усі` возвращает все проекты. |
+| **F5. «Проекты» и фильтрация** | 1. Все 7 стартовых проектов (включая CredHub и Travel Ukraine) отображаются с картинками-превью, стеком и описанием.<br>2. Каждая карточка имеет рабочие кликабельные ссылки **Live** и **GitHub** (открываются в новой вкладке с `rel="noopener noreferrer"`).<br>3. Кнопки категорий корректно фильтруют список проектов; выбор `All` / `Усі` возвращает все проекты. |
 | **F6. «Контакты»** | 1. Отображаются `artemnko67@gmail.com`, Telegram (`https://t.me/PashaArtem`), LinkedIn, GitHub (`https://github.com/Art-Pasha`), телефон (`+38 098 315 33 86`) и локация.<br>2. Все ссылки кликабельные (`mailto:`, `tel:`, `https://`) и работают.<br>3. Изменение email или ссылки в `content/portfolio.json` меняет их на сайте и в PDF без правки кода. |
 | **F7. Обновление без кода и деплой** | 1. В `README.md` описано, как изменить контакты, фото, резюме и добавить проект.<br>2. Команды `npm run lint` и `npm run build` завершаются с кодом `0` (без ошибок TypeScript и Next.js).<br>3. Проект готов к деплою на Vercel без дополнительных переменных окружения и платных сервисов.<br>4. Проверена адаптивность на ширинах `320px`, `768px` и `1440px` — нет горизонтального скролла и наложения элементов. |
